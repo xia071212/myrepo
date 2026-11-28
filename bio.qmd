@@ -16,7 +16,9 @@ I am Yuting Xia, a graduate student in Applied Economics and Data Science at the
 
 :::
 
+::: {.bio-degree}
 M.S. in Applied Economics and Data Science
+:::
 
 ::: {.bio-entry-header}
 
@@ -26,7 +28,9 @@ M.S. in Applied Economics and Data Science
 
 :::
 
+::: {.bio-degree}
 B.A. in Economics (Mathematical Economics and Mathematical Finance)
+:::
 
 ::: {.bio-entry-header}
 
@@ -36,7 +40,9 @@ B.A. in Economics (Mathematical Economics and Mathematical Finance)
 
 :::
 
+::: {.bio-degree}
 Exchange student
+:::
 
 ## Interests
 
@@ -96,8 +102,10 @@ Designed an enterprise AI assistant integrating internal knowledge bases, busine
 
 :::
 
-Research Assistant  
+::: {.bio-meta}
+Research Assistant\
 Advisor: Hongfei Li, The Chinese University of Hong Kong
+:::
 
 Studied AI coaching and exercise outcomes through laboratory and field experiments and regression analysis. Developed a four-stage human–AI collaboration framework and simulated repeated interactions between AI coaches and digital twins of users.
 
@@ -109,7 +117,9 @@ Studied AI coaching and exercise outcomes through laboratory and field experimen
 
 :::
 
+::: {.bio-meta}
 Financial Econometrics Course Project
+:::
 
 Implemented a Python P-Tree model using 55 firm characteristics to study nonlinear relationships in Chinese A-share returns. Constructed ten interpretable portfolios and evaluated their risk-adjusted performance using CAPM and Fama–French three-factor regressions.
 
@@ -123,7 +133,9 @@ Implemented a Python P-Tree model using 55 firm characteristics to study nonline
 
 :::
 
+::: {.bio-meta}
 Summer Workshop · School of Computing, National University of Singapore
+:::
 
 Built stock forecasting models with XGBoost, LSTM, and Transformer architectures and translated predictions into trading strategies. Developed a Python and Streamlit investment chatbot integrating market data, financial-news sentiment, and portfolio analytics.
 

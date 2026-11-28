@@ -1,12 +1,13 @@
 /* About Me only: consistent hierarchy and a separate date column. */
 .bio-page main h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
-  letter-spacing: -.025em;
-  margin-top: 2.5rem;
-  padding-bottom: .6rem;
+  letter-spacing: normal;
+  margin-top: 2rem;
+  padding-bottom: .4rem;
+  margin-bottom: .85rem;
 }
 .bio-page .bio-entry-header {
   display: grid;
@@ -14,8 +15,8 @@
   align-items: baseline;
   column-gap: 1.5rem;
   row-gap: .25rem;
-  margin-top: 1.65rem;
-  margin-bottom: .45rem;
+  margin-top: 1.35rem;
+  margin-bottom: .15rem;
 }
 .bio-page main h3.bio-entry-title {
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -39,3 +40,25 @@
   .bio-page .bio-entry-header > p { text-align: left; }
   .bio-page .bio-date { white-space: normal; }
 }
+
+.bio-page main h1.title {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.bio-page main p { line-height: 1.65; margin-bottom: .75rem; }
+.bio-page .bio-entry-header > p { margin: 0; line-height: 1.5; }
+.bio-page .bio-degree p {
+  margin: 0;
+  line-height: 1.45;
+  font-size: .95rem;
+}
+.bio-page .bio-meta p {
+  margin: 0 0 .65rem;
+  font-size: .9rem;
+  font-style: italic;
+  color: #716357;
+  line-height: 1.45;
+}
+.bio-page main h2 + .bio-entry-header { margin-top: 0; }
+.bio-page #education .bio-entry-header { margin-bottom: .05rem; }
