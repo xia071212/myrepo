@@ -1,6 +1,6 @@
 ---
 title: "About Me"
-css: assets/css/bio.css
+css: assets/css/bio-a3e3d3f125.css
 body-classes: bio-page
 ---
 
