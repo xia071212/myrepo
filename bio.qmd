@@ -2,7 +2,7 @@
 title: "About Me"
 ---
 
-I am Yuting Xia, a graduate student in Applied Economics and Data Science at the University of Pennsylvania. My experience includes securities research at Huatai, data analytics at Tencent, and AI product development at SDIC Cloud Network Technology. I work with Python, Stata, Java, SQL/MySQL, R, and Excel, and am interested in applying economics and data analysis to financial research.
+I am Yuting Xia, a graduate student in Applied Economics and Data Science at the University of Pennsylvania. My work spans fixed income and industry research, risk analytics, and AI product development. I am interested in using economics, data science, and AI to understand financial markets and human behavior, and work with Python, Stata, Java, SQL/MySQL, R, and Excel.
 
 ## Education
 
@@ -10,19 +10,64 @@ I am Yuting Xia, a graduate student in Applied Economics and Data Science at the
 M.S. in Applied Economics and Data Science · Expected December 2027
 
 **Central University of Finance and Economics**  
-B.A. in Economics (Mathematical Economics and Mathematical Finance) · June 2026
+B.A. in Economics (Mathematical Economics and Mathematical Finance) · September 2022–June 2026
 
 **University of California, Berkeley**  
 Exchange student · August–December 2025
 
 ## Interests
 
-- Econometrics and financial research
-- Machine learning and data analysis
-- Human–AI collaboration
+- Econometrics and financial research, including asset pricing and fixed income
+- Machine learning and data analysis, with an emphasis on interpretable models and financial applications
+- Human–AI collaboration and the effects of repeated interactions on behavior
 
-## Contact
+## Professional Experience
 
-[jinmao@sas.upenn.edu](mailto:jinmao@sas.upenn.edu)
+**Guohai Securities — Fixed Income Research Intern**  
+August–November 2026
+
+Developed a monthly convertible bond selection strategy combining equity momentum, relative conversion premiums, and bond-floor protection. Conducted primary research on more than 20 issuers to assess business outlooks and investment implications.
+
+**Huatai Securities Research Institute — Public Utilities Research Intern**  
+May–August 2026
+
+Researched housing inspection and urban renewal, including market sizing and scenario analysis. Built an AI-enabled electricity tariff workflow covering 34 regional markets and more than 10,000 data points, reducing manual work by 8–9 hours per week.
+
+**Tencent — Data Analytics Intern**  
+February–May 2026
+
+Analyzed more than 30,000 monthly WeChat Shop complaints and developed merchant risk scoring across eight data sources. Improved AI classification accuracy from 70% to 90% through structured prompts and task design.
+
+**SDIC Cloud Network Technology — AI Product Intern**  
+January–February 2026
+
+Designed an enterprise AI assistant integrating internal knowledge bases, business-specific agents, and automated knowledge capture. Evaluated four AI infrastructure vendors across capabilities, architecture, cost, and security.
+
+## Research & Selected Projects
+
+### Agent-Assisted Fitness and Human-AI Collaboration
+
+Research Assistant · January–April 2026  
+Advisor: Hongfei Li, The Chinese University of Hong Kong
+
+Studied AI coaching and exercise outcomes through laboratory and field experiments and regression analysis. Developed a four-stage human–AI collaboration framework and simulated repeated interactions between AI coaches and digital twins of users.
+
+### Expanding the Efficient Frontier: P-Tree in the Chinese Stock Market
+
+Financial Econometrics Course Project · May 2025
+
+Implemented a Python P-Tree model using 55 firm characteristics to study nonlinear relationships in Chinese A-share returns. Constructed ten interpretable portfolios and evaluated their risk-adjusted performance using CAPM and Fama–French three-factor regressions.
+
+[View Research Paper (PDF)](assets/papers/P-Tree-Research.pdf)
+
+### AI/ML in Financial Services
+
+Summer Workshop · School of Computing, National University of Singapore · May–August 2024
+
+Built stock forecasting models with XGBoost, LSTM, and Transformer architectures and translated predictions into trading strategies. Developed a Python and Streamlit investment chatbot integrating market data, financial-news sentiment, and portfolio analytics.
+
+**Teaching Assistant — Linear Algebra** · September 2024–June 2025
 
 ------------------------------------------------------------------------
+
+[jinmao@sas.upenn.edu](mailto:jinmao@sas.upenn.edu)
