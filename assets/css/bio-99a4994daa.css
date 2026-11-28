@@ -1,5 +1,6 @@
 /* About Me only: consistent hierarchy and a separate date column. */
 .bio-page main h2 {
+  color: #594335;
   font-family: 'Times New Roman', Times, serif;
   font-size: 1.5rem;
   font-weight: 700;
