@@ -1,19 +1,42 @@
 ---
 title: "About Me"
+css: assets/css/bio.css
+body-classes: bio-page
 ---
 
 I am Yuting Xia, a graduate student in Applied Economics and Data Science at the University of Pennsylvania. My work spans fixed income and industry research, risk analytics, and AI product development. I am interested in using economics, data science, and AI to understand financial markets and human behavior, and work with Python, Stata, Java, SQL/MySQL, R, and Excel.
 
 ## Education
 
-**University of Pennsylvania**  
-M.S. in Applied Economics and Data Science · Expected December 2027
+::: {.bio-entry-header}
 
-**Central University of Finance and Economics**  
-B.A. in Economics (Mathematical Economics and Mathematical Finance) · September 2022–June 2026
+### University of Pennsylvania {.bio-entry-title}
 
-**University of California, Berkeley**  
-Exchange student · August–December 2025
+[Expected December 2027]{.bio-date}
+
+:::
+
+M.S. in Applied Economics and Data Science
+
+::: {.bio-entry-header}
+
+### Central University of Finance and Economics {.bio-entry-title}
+
+[September 2022–June 2026]{.bio-date}
+
+:::
+
+B.A. in Economics (Mathematical Economics and Mathematical Finance)
+
+::: {.bio-entry-header}
+
+### University of California, Berkeley {.bio-entry-title}
+
+[August–December 2025]{.bio-date}
+
+:::
+
+Exchange student
 
 ## Interests
 
@@ -23,50 +46,94 @@ Exchange student · August–December 2025
 
 ## Professional Experience
 
-**Guohai Securities — Fixed Income Research Intern**  
-August–November 2026
+::: {.bio-entry-header}
+
+### Guohai Securities — Fixed Income Research Intern {.bio-entry-title}
+
+[August–November 2026]{.bio-date}
+
+:::
 
 Developed a monthly convertible bond selection strategy combining equity momentum, relative conversion premiums, and bond-floor protection. Conducted primary research on more than 20 issuers to assess business outlooks and investment implications.
 
-**Huatai Securities Research Institute — Public Utilities Research Intern**  
-May–August 2026
+::: {.bio-entry-header}
+
+### Huatai Securities Research Institute — Public Utilities Research Intern {.bio-entry-title}
+
+[May–August 2026]{.bio-date}
+
+:::
 
 Researched housing inspection and urban renewal, including market sizing and scenario analysis. Built an AI-enabled electricity tariff workflow covering 34 regional markets and more than 10,000 data points, reducing manual work by 8–9 hours per week.
 
-**Tencent — Data Analytics Intern**  
-February–May 2026
+::: {.bio-entry-header}
+
+### Tencent — Data Analytics Intern {.bio-entry-title}
+
+[February–May 2026]{.bio-date}
+
+:::
 
 Analyzed more than 30,000 monthly WeChat Shop complaints and developed merchant risk scoring across eight data sources. Improved AI classification accuracy from 70% to 90% through structured prompts and task design.
 
-**SDIC Cloud Network Technology — AI Product Intern**  
-January–February 2026
+::: {.bio-entry-header}
+
+### SDIC Cloud Network Technology — AI Product Intern {.bio-entry-title}
+
+[January–February 2026]{.bio-date}
+
+:::
 
 Designed an enterprise AI assistant integrating internal knowledge bases, business-specific agents, and automated knowledge capture. Evaluated four AI infrastructure vendors across capabilities, architecture, cost, and security.
 
 ## Research & Selected Projects
 
-### Agent-Assisted Fitness and Human-AI Collaboration
+::: {.bio-entry-header}
 
-Research Assistant · January–April 2026  
+### Agent-Assisted Fitness and Human-AI Collaboration {.bio-entry-title}
+
+[January–April 2026]{.bio-date}
+
+:::
+
+Research Assistant  
 Advisor: Hongfei Li, The Chinese University of Hong Kong
 
 Studied AI coaching and exercise outcomes through laboratory and field experiments and regression analysis. Developed a four-stage human–AI collaboration framework and simulated repeated interactions between AI coaches and digital twins of users.
 
-### Expanding the Efficient Frontier: P-Tree in the Chinese Stock Market
+::: {.bio-entry-header}
 
-Financial Econometrics Course Project · May 2025
+### Expanding the Efficient Frontier: P-Tree in the Chinese Stock Market {.bio-entry-title}
+
+[May 2025]{.bio-date}
+
+:::
+
+Financial Econometrics Course Project
 
 Implemented a Python P-Tree model using 55 firm characteristics to study nonlinear relationships in Chinese A-share returns. Constructed ten interpretable portfolios and evaluated their risk-adjusted performance using CAPM and Fama–French three-factor regressions.
 
 [View Research Paper (PDF)](assets/papers/P-Tree-Research.pdf)
 
-### AI/ML in Financial Services
+::: {.bio-entry-header}
 
-Summer Workshop · School of Computing, National University of Singapore · May–August 2024
+### AI/ML in Financial Services {.bio-entry-title}
+
+[May–August 2024]{.bio-date}
+
+:::
+
+Summer Workshop · School of Computing, National University of Singapore
 
 Built stock forecasting models with XGBoost, LSTM, and Transformer architectures and translated predictions into trading strategies. Developed a Python and Streamlit investment chatbot integrating market data, financial-news sentiment, and portfolio analytics.
 
-**Teaching Assistant — Linear Algebra** · September 2024–June 2025
+::: {.bio-entry-header}
+
+### Teaching Assistant — Linear Algebra {.bio-entry-title}
+
+[September 2024–June 2025]{.bio-date}
+
+:::
 
 ------------------------------------------------------------------------
 
