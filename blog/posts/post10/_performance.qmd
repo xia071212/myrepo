@@ -1,0 +1,5 @@
+| Method | Hits / 480 slots | Precision at ten | Extra hits over rule | Average precision |
+|:---|---:|---:|---:|---:|
+| Monthly complaint count | 321 | 66.9% | +0 | 0.439 |
+| Logistic regression | 381 | 79.4% | +60 | 0.517 |
+| Boosted trees | 382 | 79.6% | +61 | 0.523 |

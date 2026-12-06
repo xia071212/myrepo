@@ -1,0 +1,52 @@
+---
+title: "Which Blocks Should Philly Revisit?"
+description: "Among Philadelphia blocks with an illegal-dumping case closed last week, which will receive another report in the next 30 days?"
+author: "Yuting Xia"
+date: 2026-12-06
+categories: [Machine Learning, Philadelphia, Public Services]
+image: illustration.png
+toc: true
+body-classes: blog10-post
+css: blog10.css
+resources: [README.md, replication.zip]
+---
+
+When Philadelphia closes an illegal-dumping case, a follow-up team has to decide which blocks to revisit first. A simple rule gives priority to the blocks with the most complaints in the past month. I tested whether regularized logistic regression or gradient-boosted trees could make those visits more accurate: among the blocks each method selected, how many actually received another report?
+
+![](illustration.png){fig-alt="A Philadelphia street and a worker planning a follow-up visit."}
+
+## What could the team know on Monday?
+
+I used the City of Philadelphia’s [Philly311 service requests](https://opendataphilly.org/datasets/311-service-and-information-requests/). Of 91,453 distinct illegal-dumping requests filed in 2022–2025, I could assign 75,600 to a numbered hundred block using the street name, house number and ZIP code. Intersection-only reports, for example, fell outside this analysis. Each Monday, a block qualified if at least one case there had closed the previous week. It appeared once on that week’s list.
+
+A prediction counted as a hit if someone filed another dumping report on the block within the next 30 days. A new report can refer to fresh dumping or to an earlier problem that persists after closure. I gave each method the same illustrative budget of ten visits per week. These records let us evaluate a follow-up list, while the effect of a visit on dumping would require separate evidence. [Philly311’s explanation of case closure](https://www.phila.gov/2021-09-16-a-look-into-the-life-of-a-philly311-service-request/)
+
+## What could a model add to last month’s count?
+
+The benchmark ranks blocks by their 30-day complaint count, breaking ties in favor of the more recent complaint. The two models use counts from four periods before Monday: days 1–7, 8–30, 31–90 and 91–365. They also use days since the latest report. Splitting the first month preserves everything the benchmark knows while allowing last week to carry a different weight.
+
+Regularized logistic regression learns a weight for each measure. Boosted trees combine a series of small decision rules and can learn thresholds, such as whether an additional complaint matters more at a low count. I used 2022 to build reporting histories and 2023 to fit the models. I tuned them on 2024 so that every candidate setting had to work on a later year. I chose settings that found the most repeats in the weekly top ten, using average precision to break ties. After refitting with 2023–2024 data, I tested on 2025. Each prediction’s full 30-day outcome window stayed within its assigned year.
+
+## How often did each follow-up list hit its target?
+
+**Logistic regression found 60 more hits than the monthly rule across the same 480 slots.** Each method picked ten blocks on each of 48 test Mondays from the same 15,576 eligible block-weeks. Precision at ten is the share of selected slots that became hits. Average precision measures how well the full ranking brings repeat-report blocks toward the top. Higher is better on both measures.
+
+{{< include _performance.qmd >}}
+
+The gain came from changing the list. Across those Mondays, logistic regression replaced 217 of the rule’s selections. The blocks it added produced **163 hits**, compared with **103** from the blocks it dropped. That amounts to one extra hit for every eight follow-up slots available. A block selected on different Mondays counts as a separate decision each time.
+
+## What did the model learn from older complaints?
+
+**An individual recent report carried more weight, but a block’s longer history helped distinguish persistent reporting patterns.** Holding the other inputs fixed, one additional report in the past week multiplied the model’s predicted odds of a repeat by about 1.52. One additional report 91–365 days ago multiplied those odds by only 1.05. The older window, however, captures 275 days of records. Disrupting that entire history tests a different question from adding a single report.
+
+I shuffled one input at a time among candidates on the same Monday, leaving the other inputs in place, then asked the fitted logistic model to choose ten blocks again. The chart shows how many hits it lost on average across twelve shuffles. Disrupting the oldest complaint count cost about 58 hits. Disrupting the count from the most recent week cost about 17. These losses measure reliance on each input and can overlap.
+
+![Average loss of repeat-report hits when one input is shuffled within each test week.](importance.png){fig-alt="Shuffling the 91–365 day count cost 58.2 hits, compared with 45.1 for days 31–90, 22.3 for days 8–30, 17.1 for the last week and 2.1 for days since the latest report."}
+
+## Takeaway
+
+**I would use logistic regression to prioritize follow-up visits.** On the 2025 test, it raised the share of selected blocks with a subsequent report from 66.9% to 79.4%. Boosted trees scored highest at 79.6%, just one additional hit across 480 slots. With so little separating the lists in hit rate, logistic regression offers a practical advantage: a team can inspect five weights to understand how a block’s recent and older complaints contributed to its priority.
+
+::: {.source-note}
+**Sources and replication.** [Philly311 service requests](https://opendataphilly.org/datasets/311-service-and-information-requests/) · [GitHub repository](https://github.com/xia071212/blog10repo) · [Replication instructions](README.md) · [Download code and results](replication.zip)
+:::
