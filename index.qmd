@@ -27,6 +27,8 @@ Welcome to my personal website. I am pursuing an M.S. in Applied Economics and D
   <a href="mailto:jinmao@sas.upenn.edu" aria-label="Email" title="Email"><i class="bi bi-envelope-fill fs-3"></i></a>
 </div>
 
+**[日日是好日 · Every Day a Good Day](https://xia071212.github.io/Good-day-Everyday/)**: my daily learning notes on AI, macro and product, plus a glossary and weekly city picks.
+
 
 :::
 :::::
