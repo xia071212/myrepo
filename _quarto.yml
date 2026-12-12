@@ -17,6 +17,8 @@ website:
       - bio.qmd
       - resume.qmd
       - blog/index.qmd
+      - href: https://xia071212.github.io/Good-day-Everyday/
+        text: 日日是好日
   page-footer:
     center: |
       © 2026 Yuting Xia
