@@ -16,7 +16,7 @@ h2{border-bottom:1px solid var(--line)}
 .navbar-toggler-icon:before,.navbar-toggler-icon:after{content:"";position:absolute;left:12.5%;width:75%;height:2px;background:#234973;top:27%}
 .navbar-toggler-icon:after{top:72%}
 #quarto-search .aa-SubmitIcon{fill:#15385d}
-.navbar-logo{width:84px!important;height:48px!important;max-height:48px!important;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 28%,95% 30%,95% 100%,0 100%);mix-blend-mode:multiply;filter:brightness(1.12)}
+.navbar-logo{content:url(images/winter/sleep.svg);width:84px!important;height:48px!important;max-height:48px!important;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 28%,95% 30%,95% 100%,0 100%);mix-blend-mode:normal;filter:none}
 .columns>.column:first-child img{border:0;padding:6px;border-radius:0;background:transparent;outline:none;box-shadow:none}
 .quick-links a:hover{background:#dcecff}
 a:hover{color:#963644}
@@ -32,14 +32,14 @@ footer.footer{background:transparent}
 .nav-footer-center p:after{content:"";width:73px;height:61px;background:url(images/winter/porcelain.svg) center/contain no-repeat}
 /* The side art is anchored to the homepage, outside its two text columns. */
 #snow-scene{position:absolute;inset-inline:0;top:0;pointer-events:none;overflow:hidden;--w:clamp(105px,calc((100vw - 840px)/2),314px);z-index:auto}
-#snow-scene div,#snow-scene button{position:absolute;background-size:contain;background-repeat:no-repeat;mix-blend-mode:multiply}
-#snow-scene .pine{top:0;right:0;width:var(--w);aspect-ratio:389/199;background-image:url(images/winter/cat.png);filter:contrast(1.36) saturate(1.04);clip-path:polygon(0 0,100% 0,100% 100%,53% 100%,53% 86%,0 86%)}
-#snow-scene .cabin{bottom:2%;left:0;width:var(--w);aspect-ratio:3/2;background-image:url(images/winter/cottage.jpg)}
-#snow-scene .pup{right:1%;bottom:3%;width:calc(var(--w)*.69);aspect-ratio:228/219;background-image:url(images/winter/dog.png);filter:contrast(1.36) saturate(1.05)}
-#snow-scene .friend{right:calc(1% + var(--w)*.69);bottom:3%;width:calc(var(--w)*.26);aspect-ratio:88/74;background-image:url(images/winter/mouse.png);filter:contrast(1.18)}
+#snow-scene div,#snow-scene button{position:absolute;background-size:contain;background-repeat:no-repeat;mix-blend-mode:normal}
+#snow-scene .pine{top:0;right:0;width:var(--w);aspect-ratio:389/199;background-image:url(images/winter/cat.svg);filter:none;clip-path:polygon(0 0,100% 0,100% 100%,53% 100%,53% 86%,0 86%)}
+#snow-scene .cabin{bottom:2%;left:0;width:var(--w);aspect-ratio:3/2;background-image:url(images/winter/cottage.svg)}
+#snow-scene .pup{right:1%;bottom:3%;width:calc(var(--w)*.69);aspect-ratio:228/219;background-image:url(images/winter/dog.svg);filter:none}
+#snow-scene .friend{right:calc(1% + var(--w)*.69);bottom:3%;width:calc(var(--w)*.26);aspect-ratio:88/74;background-image:url(images/winter/mouse.svg);filter:none}
 #snow-scene .star{border:0;padding:0;background:transparent;cursor:pointer;pointer-events:auto;top:calc(var(--w)*.5115 - 1px);right:calc(var(--w)*.411 - 22px);width:44px;height:44px;display:flex;justify-content:center;align-items:flex-start}
-#snow-scene .star span{width:clamp(24px,calc(var(--w)*.154),48px);flex:none;aspect-ratio:1;background:url(images/winter/star.png) center/contain no-repeat;filter:contrast(1.25) drop-shadow(0 0 5px #ffcc60);transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}
-#snow-scene .star:hover span{filter:contrast(1.3) drop-shadow(0 0 9px #ffbd33)}
+#snow-scene .star span{width:clamp(24px,calc(var(--w)*.154),48px);flex:none;aspect-ratio:1;background:url(images/winter/star.svg) center/contain no-repeat;filter:drop-shadow(0 0 5px #ffcc60);transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}
+#snow-scene .star:hover span{filter:drop-shadow(0 0 9px #ffbd33)}
 #snow-scene .bulb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#ffec9a;box-shadow:0 0 6px 3px #ffe190;animation:shine 2.8s ease-in-out infinite alternate;width:1.3%;aspect-ratio:1}
 #snow-scene .flake{position:absolute;top:-8px;border-radius:50%;background:white;animation:drift linear infinite}
 @keyframes shine{from{opacity:.15}to{opacity:.92}}
@@ -57,12 +57,12 @@ footer.footer{background:transparent}
 
 .navbar-brand-logo{position:relative}
 .navbar-brand-logo .navbar-logo{clip-path:polygon(0 0,54% 0,54% 43%,71% 43%,71% 49%,95% 49%,95% 100%,0 100%)}
-.navbar-brand-logo:after{content:"";position:absolute;inset:0;background:url(images/winter/sleep.png) center/contain no-repeat;clip-path:polygon(55% 0,100% 0,100% 28%,95% 30%,95% 45%,71% 45%,71% 40%,55% 40%);filter:brightness(1.12);mix-blend-mode:multiply;animation:dream 3s ease-in-out infinite alternate}
+.navbar-brand-logo:after{content:"";position:absolute;inset:0;background:url(images/winter/sleep.svg) center/contain no-repeat;clip-path:polygon(55% 0,100% 0,100% 28%,95% 30%,95% 45%,71% 45%,71% 40%,55% 40%);filter:none;mix-blend-mode:normal;animation:dream 3s ease-in-out infinite alternate}
 @keyframes dream{to{transform:translateY(-3px);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.navbar-brand-logo:after{animation:none}}
 
-/* Blend paper into the full-width ice-blue layer, even in isolated grid items. */
-#snow-scene .pine,#snow-scene .cabin,#snow-scene .pup,#snow-scene .friend,#snow-scene .star{mix-blend-mode:multiply}
+/* Each illustration supplies its own alpha channel. */
+#snow-scene .pine,#snow-scene .cabin,#snow-scene .pup,#snow-scene .friend,#snow-scene .star{mix-blend-mode:normal}
 #snow-scene .cabin{filter:contrast(1.035)}
 #snow-scene .star span{clip-path:polygon(50% 0,65% 28%,100% 28%,78% 56%,92% 99%,50% 80%,6% 99%,21% 56%,0 28%,36% 28%)}
 #snow-scene .star:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse,#ffd96877,transparent 70%);z-index:-1}
