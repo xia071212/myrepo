@@ -4,14 +4,17 @@ description: "A quarter-point policy shock leaves a clear mark on Treasury yield
 author: "Yuting Xia"
 date: 2026-12-12
 categories: [Monetary Policy, Bayesian SVAR, MCMC]
-image: responses.png
+image: illustration.png
+image-alt: "An autumn watercolor of a reader and a golden retriever outside the Federal Reserve."
+body-classes: blog11-post
+css: blog11.css
 toc: true
 resources: [README.md, replication.zip]
 ---
 
-Suppose the Fed raises rates by a quarter point. If inflation rises the next month, did the hike make inflation worse? Perhaps the Fed saw prices accelerating and acted before the rest of us could see it in the data.
+Suppose the Fed raises rates by a quarter point. If inflation rises the next month, did the hike make inflation worse? Perhaps the Fed saw prices accelerating and acted before the rest of us could see it in the data. That ambiguity led me to ask a narrower question. **When the federal funds rate comes in 25 basis points above what a model can explain, how much of that surprise reaches long-term borrowing rates, stock returns and the wider economy?**
 
-That ambiguity led me to ask a narrower question. **When the federal funds rate comes in 25 basis points above what a model can explain, how much of that surprise reaches long-term borrowing rates, stock returns and the wider economy?**
+![](illustration.png){fig-alt="A reader follows the Fed’s rate decision from a park bench, with a golden retriever at her feet."}
 
 ## What counts as a surprise?
 
@@ -47,6 +50,10 @@ The Nasdaq price return falls by an estimated 0.27 percentage points that month,
 
 The economy delivers the puzzle. Unemployment is **0.04 percentage points lower** after six months, and monthly inflation initially rises. One possibility is that the Fed anticipated stronger demand than my model captured. Even after adding up two years of production growth responses, the estimated output gap relative to the baseline is only −0.08%, with an interval from −0.36% to +0.21%.
 
-**My takeaway** is that the clearest evidence concerns borrowing rates under the assumed timing. The unexpected fall in unemployment shows why isolating a forecast error is only the beginning of a causal argument.
+## Takeaway
 
-[GitHub repository](https://github.com/xia071212/blog11repo) · [Data sources and replication instructions](README.md) · [Download the code, data and results](replication.zip)
+The clearest evidence concerns borrowing rates under the assumed timing. The unexpected fall in unemployment shows why isolating a forecast error is only the beginning of a causal argument.
+
+::: {.source-note}
+**Sources and replication.** [FRED](https://fred.stlouisfed.org/) · [GitHub repository](https://github.com/xia071212/blog11repo) · [Data sources and replication instructions](README.md) · [Download the code, data and results](replication.zip)
+:::
