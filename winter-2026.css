@@ -1,6 +1,6 @@
 /* Winter decorations for the original Quarto layout. */
 :root{--paper:#eff7ff;--ink:#112d55;--muted:#486482;--blue:#e2efff;--pink:#dcecff;--line:#c6ddf4;--link:#174c83}
-html{background:#e6f2ff}
+html{background:linear-gradient(90deg,#dfedff,#ebf5ff 19%,#eff7ff 44%,#eff7ff 56%,#ebf5ff 81%,#dfedff)}
 body{background:transparent;color:var(--ink);box-shadow:none;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#dfedff,#ebf5ff 19%,#eff7ff 44%,#eff7ff 56%,#ebf5ff 81%,#dfedff)}
 h1,h2,h3,.navbar-brand,.quarto-post .listing-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.025em;color:var(--ink)}
@@ -17,7 +17,7 @@ h2{border-bottom:1px solid var(--line)}
 .navbar-toggler-icon:after{top:72%}
 #quarto-search .aa-SubmitIcon{fill:#15385d}
 .navbar-logo{width:84px!important;height:48px!important;max-height:48px!important;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 28%,95% 30%,95% 100%,0 100%);mix-blend-mode:multiply;filter:brightness(1.12)}
-.columns>.column:first-child img{border:6px solid #d9eafb;border-radius:3px;box-shadow:none}
+.columns>.column:first-child img{border:0;padding:6px;border-radius:0;background:transparent;outline:none;box-shadow:none}
 .quick-links a:hover{background:#dcecff}
 a:hover{color:#963644}
 a:focus-visible,button:focus-visible{outline:2px solid #346399;outline-offset:3px}
@@ -25,10 +25,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #346399;outline-offset:3p
 .quarto-listing-default .quarto-post{border-bottom:1px solid var(--line);border-left:3px solid #b4d4ef;padding-left:18px;margin-top:12px}
 .quarto-post .thumbnail img{border-radius:5px;border:1px solid var(--line)}
 .sidebar nav[role=doc-toc] ul>li>a.active{border-left-color:#71a9dc;color:#194d82!important}
-.nav-footer{background:#e6f2ff;border-top:1px solid var(--line);color:#26456f}
+footer.footer{background:transparent}
+.nav-footer{background:transparent;border-top:1px solid var(--line);color:#26456f}
 .seasonal-footer{display:none}
 .nav-footer-center p{display:flex;align-items:center;justify-content:center;gap:.7rem}
-.nav-footer-center p:after{content:"";width:73px;height:61px;background:url(images/winter/cup.png) center/contain no-repeat;mix-blend-mode:multiply;filter:brightness(1.13)}
+.nav-footer-center p:after{content:"";width:73px;height:61px;background:url(images/winter/porcelain.svg) center/contain no-repeat}
 /* The side art is anchored to the homepage, outside its two text columns. */
 #snow-scene{position:absolute;inset-inline:0;top:0;pointer-events:none;overflow:hidden;--w:clamp(105px,calc((100vw - 840px)/2),314px);z-index:auto}
 #snow-scene div,#snow-scene button{position:absolute;background-size:contain;background-repeat:no-repeat;mix-blend-mode:multiply}
