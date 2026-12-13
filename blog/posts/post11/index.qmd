@@ -1,0 +1,52 @@
+---
+title: "What Moves When the Fed Surprises Us?"
+description: "A quarter-point policy shock leaves a clear mark on Treasury yields. The story for jobs and prices is harder to read."
+author: "Yuting Xia"
+date: 2026-12-12
+categories: [Monetary Policy, Bayesian SVAR, MCMC]
+image: responses.png
+toc: true
+resources: [README.md, replication.zip]
+---
+
+Suppose the Fed raises rates by a quarter point. If inflation rises the next month, did the hike make inflation worse? Perhaps the Fed saw prices accelerating and acted before the rest of us could see it in the data.
+
+That ambiguity led me to ask a narrower question. **When the federal funds rate comes in 25 basis points above what a model can explain, how much of that surprise reaches long-term borrowing rates, stock returns and the wider economy?**
+
+## What counts as a surprise?
+
+I used monthly U.S. data from [FRED](https://fred.stlouisfed.org/) for 1984–2007, ending before the financial crisis pushed the policy rate close to zero. A vector autoregression (VAR) predicts each variable using the previous six months of all six series. Six lags give the model half a year of history while leaving 282 months for estimation.
+
+Imagine the model predicts a funds rate of 4.00% and the monthly average comes in at 4.25%. That gap is a forecast error. If inflation also exceeds its forecast, the two errors might reflect the same news. Their correlation alone cannot tell us how much of the rate move was a policy decision independent of that news.
+
+I used a **Cholesky decomposition** to separate the errors in three steps.
+
+1. Industrial production growth, CPI inflation and unemployment can influence policy within the month. I assume they take at least a month to respond to policy.
+2. I remove the part of the effective federal funds rate error associated with those three surprises. The remainder is my policy shock.
+3. The 10-year Treasury yield and Nasdaq Composite return can respond immediately. I assume the Fed does not react within the month to independent news in those markets.
+
+These timing assumptions matter. Policymakers can see financial news before monthly economic data arrive. The shock measures a surprise relative to this model. It can still contain information the Fed had, and it need not surprise traders on announcement day.
+
+## How uncertain is the response?
+
+With 37 coefficients per equation, a model can pick up noise. My Bayesian **prior** favors smaller effects at longer lags and allows rates to persist. The **likelihood** rewards parameter values that make the observed data more probable under normally distributed forecast errors. Combining the two gives the **posterior**, a distribution over plausible model parameters.
+
+A three-year response depends on many coefficients interacting. To carry that uncertainty through every month, I used Gibbs sampling, a Markov chain Monte Carlo (MCMC) method. It alternates between drawing coefficients and drawing the covariance matrix of forecast errors, each conditional on the latest draw of the other.
+
+Four chains started at different covariance values. After dropping 500 draws per chain, I kept 8,000 in total. The largest split R-hat across 461 varying quantities was 1.001. The chains agreed closely, though that check says nothing about whether my timing assumptions hold.
+
+## Where does the quarter point go?
+
+For each draw, I compared two paths with identical histories and subsequent shocks. Only one gets an extra 25 basis points on impact. The policy rate then evolves freely. Each line shows the median difference, with the middle 90% of draws shaded at each month.
+
+![Monthly responses to a policy tightening. The 10-year yield rises immediately. The unemployment response dips below zero before returning toward it.](responses.png)
+
+**About 7.6 basis points reach the 10-year yield immediately** (90% credible interval from 4.7 to 10.4). A long bond reflects years of expected short rates plus a term premium, so a temporary increase in the overnight rate can have a much smaller effect at ten years.
+
+The Nasdaq price return falls by an estimated 0.27 percentage points that month, but the interval runs from −1.11 to +0.57. Allowing policy to respond to same-month Treasury news barely changes that estimate. Under that alternative ordering, the immediate yield response itself is fixed at zero.
+
+The economy delivers the puzzle. Unemployment is **0.04 percentage points lower** after six months, and monthly inflation initially rises. One possibility is that the Fed anticipated stronger demand than my model captured. Even after adding up two years of production growth responses, the estimated output gap relative to the baseline is only −0.08%, with an interval from −0.36% to +0.21%.
+
+**My takeaway** is that the clearest evidence concerns borrowing rates under the assumed timing. The unexpected fall in unemployment shows why isolating a forecast error is only the beginning of a causal argument.
+
+[GitHub repository](https://github.com/xia071212/blog11repo) · [Data sources and replication instructions](README.md) · [Download the code, data and results](replication.zip)
