@@ -60,7 +60,7 @@ Monthly inflation rises 0.027 percentage points the next month. Unemployment fal
 
 ## Takeaway
 
-Yields can fall on a hike day and still be higher than they would otherwise have been. July 2023’s five-basis-point drop was a daily move outside my sample. The model’s 7.6 basis points measure the effect of extra tightening relative to baseline. The interval covers parameter uncertainty, leaving the timing assumptions untested.
+The July 2023 hike was expected, so the day's drop in yields says little about what policy itself does; answering that requires isolating a surprise. A six-variable VAR forecasts normal policy, but its forecast errors blend demand, supply and policy shocks, so on their own they cannot reveal the policy part. Timing assumptions supply the missing information: the economy reacts to policy only with a lag, while markets react at once. Bayesian estimation combines a prior about persistence with a normal likelihood to form a posterior over the parameters, and Gibbs sampling, an MCMC method, draws from that posterior so that every draw yields its own impulse response. Put together, these steps show that a 25-basis-point surprise raised the 10-year yield by about 7.6 basis points, with credible intervals that capture parameter uncertainty but not doubts about the timing assumptions themselves.
 
 ::: {.source-note}
 **Sources and replication.** [FRED](https://fred.stlouisfed.org/) · [GitHub repository](https://github.com/xia071212/blog11repo) · [Data sources and replication instructions](README.md) · [Download the code, data and results](replication.zip)
