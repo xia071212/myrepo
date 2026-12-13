@@ -1,9 +1,60 @@
 <script>
-// Small, varied seasonal ornaments; the retriever appears only in the navbar.
-document.addEventListener("DOMContentLoaded", () => {
-  const ornament = document.querySelector('.seasonal-footer');
-  if (!ornament) return;
-  const path = window.location.pathname;
-  ornament.dataset.motif = /\/blog\/|\/bio\.html$/.test(path) ? 'books' : 'pumpkin';
-});
+(() => {
+ function winter(){
+  const main=document.querySelector('main .columns .quick-links');
+  const footer=document.querySelector('footer.footer');
+  if(!main || !footer || document.getElementById('snow-scene'))return;
+  const scene=document.createElement('div');
+  scene.id='snow-scene';
+  scene.innerHTML='<div class="cabin"></div><div class="pine"></div><div class="pup"></div><div class="friend"></div><button type="button" class="star" aria-label="Play catch with the puppy" title="Play catch"><span></span></button>';
+  footer.before(scene);
+  const find=name=>scene.querySelector('.'+name);
+  const header=document.querySelector('#quarto-header');
+  const button=find('star'),star=button.firstChild,dog=find('pup');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function layout(){
+   const top=header.offsetHeight;
+   scene.style.top=top+'px';
+   const origin=scene.offsetParent===document.body?0:scene.offsetParent?.getBoundingClientRect().top+scrollY||0;
+   const h=footer.getBoundingClientRect().top+scrollY-origin-top;
+   scene.style.height=Math.max(0,h)+'px';
+   scene.style.setProperty('--fall',(scene.offsetHeight+16)+'px');
+  }
+  layout();
+  addEventListener('resize',layout);
+  addEventListener('load',layout);
+  if(window.ResizeObserver){
+   const observer=new ResizeObserver(layout);
+   observer.observe(header);observer.observe(document.querySelector('#quarto-content'));
+  }
+  function light(parent,x,y,delay){
+   const bulb=document.createElement('i');bulb.className='bulb';
+   bulb.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+delay+'s';
+   find(parent).append(bulb);
+  }
+  [[6,23],[25,28],[31,31],[36,29],[43,28],[59,23],[65,18]].forEach(([x,y],i)=>light('pine',x,y,i*.47));
+  [[60,18],[53,40],[67,46],[59,54],[70,60],[44,71]].forEach(([x,y],i)=>light('cabin',x,y,i*.65));
+  for(let i=0;i<34;i++){
+   const f=document.createElement('i'),size=2+Math.random()*3;
+   f.className='flake';f.style.cssText=(i%2?'left:':'right:')+(Math.random()*12)+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+(10+Math.random()*12)+'s;animation-delay:-'+(Math.random()*22)+'s';
+   scene.append(f);
+  }
+  let playing=false;
+  button.addEventListener('click',async()=>{
+   if(playing||!star.animate)return;
+   if(reduced.matches){star.animate([{opacity:1},{opacity:.5},{opacity:1}],{duration:350});return}
+   playing=true;
+   try{
+    const a=button.getBoundingClientRect(),b=dog.getBoundingClientRect();
+    const lift=Math.min(b.height*.36,Math.max(0,(b.top-a.bottom)*.28));
+    const dx=b.left+.123*b.width-(a.left+a.width/2);
+    const dy=b.top+.06*b.height-lift-a.top-star.offsetHeight*.9;
+    const fly=star.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)'},{transform:'rotate(720deg)'}],{duration:1560,easing:'ease-in-out'});
+    dog.animate([{transform:'none',offset:0},{transform:'none',offset:.26},{transform:'translateY(-'+lift+'px)',offset:.5},{transform:'none',offset:.75},{transform:'none',offset:1}],{duration:1560,easing:'ease-in-out'});
+    await fly.finished;
+   }finally{playing=false}
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',winter,{once:true});else winter();
+})();
 </script>

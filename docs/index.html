@@ -73,7 +73,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="autumn-2026-v5.css">
+<link rel="stylesheet" href="winter-2026.css">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
@@ -84,8 +84,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./images/halloween/golden-autumn-accent.png" alt="Golden Retriever with autumn books and a pumpkin" class="navbar-logo light-content">
-    <img src="./images/halloween/golden-autumn-accent.png" alt="Golden Retriever with autumn books and a pumpkin" class="navbar-logo dark-content">
+    <img src="./images/winter/sleep.png" alt="Sleeping puppy in a Santa hat" class="navbar-logo light-content">
+    <img src="./images/winter/sleep.png" alt="Sleeping puppy in a Santa hat" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Yuting Xia</span>
@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://xia071212.github.io/Good-day-Everyday/"> 
-<span class="menu-text">日日是好日</span></a>
+<span class="menu-text">Every Day a Good Day</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="quick-links" class="level3">
 <h3 class="anchored" data-anchor-id="quick-links">Quick Links</h3>
 <div class="quick-links">
-<p><a href="https://github.com/xia071212" aria-label="GitHub" title="GitHub"><i class="bi bi-github fs-3"></i></a> <span class="unavailable-link" role="link" aria-disabled="true" aria-label="LinkedIn — no link available" title="LinkedIn — no link available"><i class="bi bi-linkedin fs-3"></i></span> <a href="./resume.html" aria-label="Resume" title="Resume"><i class="bi bi-file-earmark-person-fill fs-3"></i></a> <a href="mailto:jinmao@sas.upenn.edu" aria-label="Email" title="Email"><i class="bi bi-envelope-fill fs-3"></i></a></p>
+<p><a href="https://github.com/xia071212" aria-label="GitHub" title="GitHub"><i class="bi bi-github fs-3"></i></a> <a href="https://www.linkedin.com/in/yuting-xia-040a01321" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin fs-3"></i></a> <a href="./resume.html" aria-label="Resume" title="Resume"><i class="bi bi-file-earmark-person-fill fs-3"></i></a> <a href="mailto:jinmao@sas.upenn.edu" aria-label="Email" title="Email"><i class="bi bi-envelope-fill fs-3"></i></a></p>
 </div>
 <p><strong><a href="https://xia071212.github.io/Good-day-Everyday/">日日是好日 · Every Day a Good Day</a></strong>: my daily learning notes on AI, macro and product, plus a glossary and weekly city picks.</p>
 </section>
@@ -159,13 +159,64 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-// Small, varied seasonal ornaments; the retriever appears only in the navbar.
-document.addEventListener("DOMContentLoaded", () => {
-  const ornament = document.querySelector('.seasonal-footer');
-  if (!ornament) return;
-  const path = window.location.pathname;
-  ornament.dataset.motif = /\/blog\/|\/bio\.html$/.test(path) ? 'books' : 'pumpkin';
-});
+(() => {
+ function winter(){
+  const main=document.querySelector('main .columns .quick-links');
+  const footer=document.querySelector('footer.footer');
+  if(!main || !footer || document.getElementById('snow-scene'))return;
+  const scene=document.createElement('div');
+  scene.id='snow-scene';
+  scene.innerHTML='<div class="cabin"></div><div class="pine"></div><div class="pup"></div><div class="friend"></div><button type="button" class="star" aria-label="Play catch with the puppy" title="Play catch"><span></span></button>';
+  footer.before(scene);
+  const find=name=>scene.querySelector('.'+name);
+  const header=document.querySelector('#quarto-header');
+  const button=find('star'),star=button.firstChild,dog=find('pup');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function layout(){
+   const top=header.offsetHeight;
+   scene.style.top=top+'px';
+   const origin=scene.offsetParent===document.body?0:scene.offsetParent?.getBoundingClientRect().top+scrollY||0;
+   const h=footer.getBoundingClientRect().top+scrollY-origin-top;
+   scene.style.height=Math.max(0,h)+'px';
+   scene.style.setProperty('--fall',(scene.offsetHeight+16)+'px');
+  }
+  layout();
+  addEventListener('resize',layout);
+  addEventListener('load',layout);
+  if(window.ResizeObserver){
+   const observer=new ResizeObserver(layout);
+   observer.observe(header);observer.observe(document.querySelector('#quarto-content'));
+  }
+  function light(parent,x,y,delay){
+   const bulb=document.createElement('i');bulb.className='bulb';
+   bulb.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+delay+'s';
+   find(parent).append(bulb);
+  }
+  [[6,23],[25,28],[31,31],[36,29],[43,28],[59,23],[65,18]].forEach(([x,y],i)=>light('pine',x,y,i*.47));
+  [[60,18],[53,40],[67,46],[59,54],[70,60],[44,71]].forEach(([x,y],i)=>light('cabin',x,y,i*.65));
+  for(let i=0;i<34;i++){
+   const f=document.createElement('i'),size=2+Math.random()*3;
+   f.className='flake';f.style.cssText=(i%2?'left:':'right:')+(Math.random()*12)+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+(10+Math.random()*12)+'s;animation-delay:-'+(Math.random()*22)+'s';
+   scene.append(f);
+  }
+  let playing=false;
+  button.addEventListener('click',async()=>{
+   if(playing||!star.animate)return;
+   if(reduced.matches){star.animate([{opacity:1},{opacity:.5},{opacity:1}],{duration:350});return}
+   playing=true;
+   try{
+    const a=button.getBoundingClientRect(),b=dog.getBoundingClientRect();
+    const lift=Math.min(b.height*.36,Math.max(0,(b.top-a.bottom)*.28));
+    const dx=b.left+.123*b.width-(a.left+a.width/2);
+    const dy=b.top+.06*b.height-lift-a.top-star.offsetHeight*.9;
+    const fly=star.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)'},{transform:'rotate(720deg)'}],{duration:1560,easing:'ease-in-out'});
+    dog.animate([{transform:'none',offset:0},{transform:'none',offset:.26},{transform:'translateY(-'+lift+'px)',offset:.5},{transform:'none',offset:.75},{transform:'none',offset:1}],{duration:1560,easing:'ease-in-out'});
+    await fly.finished;
+   }finally{playing=false}
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',winter,{once:true});else winter();
+})();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

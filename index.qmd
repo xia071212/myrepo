@@ -22,7 +22,7 @@ Welcome to my personal website. I am pursuing an M.S. in Applied Economics and D
 
 <div class="quick-links">
   <a href="https://github.com/xia071212" aria-label="GitHub" title="GitHub"><i class="bi bi-github fs-3"></i></a>
-  <span class="unavailable-link" role="link" aria-disabled="true" aria-label="LinkedIn — no link available" title="LinkedIn — no link available"><i class="bi bi-linkedin fs-3"></i></span>
+  <a href="https://www.linkedin.com/in/yuting-xia-040a01321" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin fs-3"></i></a>
   <a href="resume.qmd" aria-label="Resume" title="Resume"><i class="bi bi-file-earmark-person-fill fs-3"></i></a>
   <a href="mailto:jinmao@sas.upenn.edu" aria-label="Email" title="Email"><i class="bi bi-envelope-fill fs-3"></i></a>
 </div>

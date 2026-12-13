@@ -1,0 +1,61 @@
+/* Winter decorations for the original Quarto layout. */
+:root{--paper:#eff7ff;--ink:#112d55;--muted:#486482;--blue:#e2efff;--pink:#dcecff;--line:#c6ddf4;--link:#174c83}
+html{background:#e6f2ff}
+body{background:transparent;color:var(--ink);box-shadow:none;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#dfedff,#ebf5ff 19%,#eff7ff 44%,#eff7ff 56%,#ebf5ff 81%,#dfedff)}
+h1,h2,h3,.navbar-brand,.quarto-post .listing-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.025em;color:var(--ink)}
+h2{border-bottom:1px solid var(--line)}
+.navbar{background:#e5f1ff!important;border-bottom:1px solid #a9ccf2;box-shadow:none;padding-block:1.1rem}
+.navbar-brand{font-size:1.35rem;letter-spacing:.015em;display:flex;align-items:center;gap:10px}
+.navbar .navbar-brand,.navbar-nav .nav-link{color:#102f5c!important}
+.navbar-nav .nav-link{font-size:.9rem;letter-spacing:.025em;white-space:nowrap;border-radius:5px}
+.navbar-nav .nav-link.active{background:#c5e1ff;border-bottom:2px solid #8ebeee}
+.navbar-nav .nav-link:hover{background:#d4eaff}
+.navbar-toggler{border-color:#799ac3;--bs-navbar-toggler-icon-bg:none}
+.navbar-toggler-icon{background:linear-gradient(#234973,#234973) center/75% 2px no-repeat;position:relative}
+.navbar-toggler-icon:before,.navbar-toggler-icon:after{content:"";position:absolute;left:12.5%;width:75%;height:2px;background:#234973;top:27%}
+.navbar-toggler-icon:after{top:72%}
+#quarto-search .aa-SubmitIcon{fill:#15385d}
+.navbar-logo{width:84px!important;height:48px!important;max-height:48px!important;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 28%,95% 30%,95% 100%,0 100%);mix-blend-mode:multiply;filter:brightness(1.12)}
+.columns>.column:first-child img{border:6px solid #d9eafb;border-radius:3px;box-shadow:none}
+.quick-links a:hover{background:#dcecff}
+a:hover{color:#963644}
+a:focus-visible,button:focus-visible{outline:2px solid #346399;outline-offset:3px}
+.quarto-category{background:#e9f4ff!important;border:1px solid #afcce7!important;color:#234c73!important}
+.quarto-listing-default .quarto-post{border-bottom:1px solid var(--line);border-left:3px solid #b4d4ef;padding-left:18px;margin-top:12px}
+.quarto-post .thumbnail img{border-radius:5px;border:1px solid var(--line)}
+.sidebar nav[role=doc-toc] ul>li>a.active{border-left-color:#71a9dc;color:#194d82!important}
+.nav-footer{background:#e6f2ff;border-top:1px solid var(--line);color:#26456f}
+.seasonal-footer{display:none}
+.nav-footer-center p{display:flex;align-items:center;justify-content:center;gap:.7rem}
+.nav-footer-center p:after{content:"";width:73px;height:61px;background:url(images/winter/cup.png) center/contain no-repeat;mix-blend-mode:multiply;filter:brightness(1.13)}
+/* The side art is anchored to the homepage, outside its two text columns. */
+#snow-scene{position:absolute;inset-inline:0;top:0;pointer-events:none;overflow:hidden;--w:clamp(105px,calc((100vw - 840px)/2),314px);z-index:2}
+#snow-scene div,#snow-scene button{position:absolute;background-size:contain;background-repeat:no-repeat;mix-blend-mode:multiply}
+#snow-scene .pine{top:0;right:0;width:var(--w);aspect-ratio:389/199;background-image:url(images/winter/cat.png);filter:brightness(1.14);clip-path:polygon(0 0,100% 0,100% 100%,53% 100%,53% 86%,0 86%)}
+#snow-scene .cabin{bottom:2%;left:0;width:var(--w);aspect-ratio:3/2;background-image:url(images/winter/cottage.jpg)}
+#snow-scene .pup{right:1%;bottom:3%;width:calc(var(--w)*.69);aspect-ratio:228/219;background-image:url(images/winter/dog.png);filter:brightness(1.14)}
+#snow-scene .friend{right:calc(1% + var(--w)*.69);bottom:3%;width:calc(var(--w)*.26);aspect-ratio:88/74;background-image:url(images/winter/mouse.png);filter:brightness(1.07)}
+#snow-scene .star{border:0;padding:0;background:transparent;cursor:pointer;pointer-events:auto;top:calc(var(--w)*.5115 - 1px);right:calc(var(--w)*.411 - 22px);width:44px;height:44px;display:flex;justify-content:center;align-items:flex-start}
+#snow-scene .star span{width:clamp(24px,calc(var(--w)*.154),48px);flex:none;aspect-ratio:1;background:url(images/winter/star.png) center/contain no-repeat;filter:brightness(1.08) drop-shadow(0 0 5px #ffcc60);transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}
+#snow-scene .star:hover span{filter:brightness(1.13) drop-shadow(0 0 9px #ffbd33)}
+#snow-scene .bulb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#ffec9a;box-shadow:0 0 6px 3px #ffe190;animation:shine 2.8s ease-in-out infinite alternate;width:1.3%;aspect-ratio:1}
+#snow-scene .flake{position:absolute;top:-8px;border-radius:50%;background:white;animation:drift linear infinite}
+@keyframes shine{from{opacity:.15}to{opacity:.92}}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes drift{to{transform:translate(9px,var(--fall))}}
+@media(max-width:1100px){#snow-scene{--w:104px}}
+@media(max-width:1050px){
+ #snow-scene{position:relative;height:175px!important;top:auto!important;--w:128px;flex:none;grid-column:1/-1}
+ #snow-scene .cabin{width:min(47vw,215px)}
+ .navbar-nav .nav-link{padding-inline:.6rem!important}
+}
+@media(max-width:767px){.navbar{padding:.8rem}.navbar-logo{width:64px!important;height:38px!important;max-height:38px!important}.navbar-brand{gap:6px;font-size:1.2rem}.nav-footer-center p:after{width:52px;height:45px}}
+@media(prefers-reduced-motion:reduce){#snow-scene *{animation:none!important}.flake{display:none}}
+@media print{#snow-scene,.navbar-logo,.nav-footer-center p:after{display:none}body:before{content:none}}
+
+.navbar-brand-logo{position:relative}
+.navbar-brand-logo .navbar-logo{clip-path:polygon(0 0,54% 0,54% 43%,71% 43%,71% 49%,95% 49%,95% 100%,0 100%)}
+.navbar-brand-logo:after{content:"";position:absolute;inset:0;background:url(images/winter/sleep.png) center/contain no-repeat;clip-path:polygon(55% 0,100% 0,100% 28%,95% 30%,95% 45%,71% 45%,71% 40%,55% 40%);filter:brightness(1.12);mix-blend-mode:multiply;animation:dream 3s ease-in-out infinite alternate}
+@keyframes dream{to{transform:translateY(-3px);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.navbar-brand-logo:after{animation:none}}

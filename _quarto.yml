@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - images/winter/**
   render:
     - "*.qmd"
     - "blog/**/*.qmd"
@@ -9,8 +11,8 @@ website:
   site-url: https://xia071212.github.io/myrepo/
   title: "Yuting Xia"
   navbar:
-    logo: images/halloween/golden-autumn-accent.png
-    logo-alt: "Golden Retriever with autumn books and a pumpkin"
+    logo: images/winter/sleep.png
+    logo-alt: "Sleeping puppy in a Santa hat"
     left:
       - href: index.qmd
         text: Home
@@ -18,7 +20,7 @@ website:
       - resume.qmd
       - blog/index.qmd
       - href: https://xia071212.github.io/Good-day-Everyday/
-        text: 日日是好日
+        text: Every Day a Good Day
   page-footer:
     center: |
       © 2026 Yuting Xia
@@ -30,7 +32,7 @@ website:
 format:
   html:
     theme: flatly
-    css: [styles.css, autumn-2026-v5.css]
+    css: [styles.css, winter-2026.css]
     include-after-body: seasonal-decor.html
     toc: false
     lang: en
