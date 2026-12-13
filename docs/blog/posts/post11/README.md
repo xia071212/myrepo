@@ -1,31 +1,47 @@
-# Blog 11 | What moves when the Fed surprises us?
+# How Much Does a Fed Rate Hike Move Bond Yields?
 
-Run `Rscript code/run.R` from this directory. Base R only, tested with R 4.6.1. No downloads or API keys required. The four seeds are 4121 through 4124. Compare the printed summaries to the CSVs below. Graphics fonts may differ by platform.
+This repository estimates how a monetary policy shock affects bond yields, stocks and the economy. It fits a six-variable Bayesian structural VAR to monthly U.S. data for 1984–2007 and samples the posterior with a Gibbs sampler. A shock that raises the federal funds rate by 25 basis points raises the 10-year Treasury yield by **7.6 basis points in the same month** (90% credible interval 4.7 to 10.4). The largest split R-hat across 461 monitored quantities is 1.001.
 
-## Files
+[Read Blog 11](https://xia071212.github.io/myrepo/blog/posts/post11/index.html) · [GitHub repository](https://github.com/xia071212/blog11repo) · [Input data](https://github.com/xia071212/blog11repo/blob/main/data/monthly.csv) · [Main analysis](https://github.com/xia071212/blog11repo/blob/main/code/run.R)
 
-- `data/monthly.csv` contains 289 monthly observations from December 1983 through December 2007. December 1983 supplies the initial levels for growth rates. The frozen input preserves the vintage used in the post.
-- `code/run.R` verifies dates, prepares data, estimates the model and calculates responses, diagnostics and sensitivity checks. It sources `code/plot.R` to render the figure.
-- `results/model_data.csv` holds the 288 transformed observations in recursive order. The first six initialize lags, leaving 282 regression rows.
-- `results/responses.csv` gives the 5th, 50th and 95th percentiles and fraction strictly positive for each response in percentage points at months 0–36. `results/responses.png` plots them.
-- `results/diagnostics.csv` gives classical split R-hat for 222 regression coefficients (B, column-major, intercept first then series by lag), 21 covariance entries (Sigma, lower triangle by column) and 218 varying responses. Four fixed impact responses are excluded.
-- `results/checks.csv` compares Nasdaq impact under two orderings and reports the cumulative log production response at month 24. Columns X5., X50. and X95. are posterior percentiles.
+## Data
 
-## Sources and transformations
+Six monthly series from [FRED](https://fred.stlouisfed.org/), accessed December 12, 2026 and frozen in `data/monthly.csv` (289 months, December 1983–December 2007).
 
-Monthly FRED tables, accessed December 12, 2026. Use the monthly values directly except for the daily Nasdaq series, where each month uses its last nonmissing close. Revisions may change a fresh download.
+| Series | Variable in the model |
+|---|---|
+| [INDPRO](https://fred.stlouisfed.org/series/INDPRO) | Industrial production growth, 100 × log change |
+| [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) | Monthly CPI inflation, 100 × log change |
+| [UNRATE](https://fred.stlouisfed.org/series/UNRATE) | Unemployment rate, percent |
+| [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS) | Effective federal funds rate, monthly average, percent |
+| [GS10](https://fred.stlouisfed.org/series/GS10) | 10-year Treasury yield, monthly average, percent |
+| [NASDAQCOM](https://fred.stlouisfed.org/series/NASDAQCOM) | Nasdaq Composite monthly price return, 100 × log change (end-of-month close) |
 
-| Series | Provider and measure | Transformation |
-|---|---|---|
-| [INDPRO](https://fred.stlouisfed.org/series/INDPRO) | Federal Reserve Board, industrial production, SA | 100 × log difference |
-| [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) | BLS, all items CPI-U, SA | 100 × log difference |
-| [UNRATE](https://fred.stlouisfed.org/series/UNRATE) | BLS, unemployment, SA | percent |
-| [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS) | Federal Reserve Board, monthly average effective rate | percent |
-| [GS10](https://fred.stlouisfed.org/series/GS10) | Federal Reserve Board, monthly average 10-year Treasury constant maturity yield | percent |
-| [NASDAQCOM](https://fred.stlouisfed.org/series/NASDAQCOM) | Nasdaq, Inc., Composite price index | 100 × log difference, no dividends |
+## Method
 
-## Estimation details
+- **VAR:** each series is forecast from six lags of all six series.
+- **Identification:** a Cholesky ordering in the table's order. The economy responds to policy only after a month; markets respond within the month. The policy shock is scaled to a 25-basis-point funds-rate impact.
+- **Prior:** Minnesota-style shrinkage on the lag coefficients (rates centered on persistence, distant lags shrunk more) and an inverse-Wishart prior on the error covariance.
+- **MCMC:** four Gibbs chains (seeds 4121–4124), each discarding 500 draws and keeping 2,000; convergence is checked with split R-hat.
+- **Robustness:** an alternative ordering that places the yield before the funds rate.
 
-Gaussian VAR(6) with intercept. Conditional on Sigma, B is matrix normal with column covariance Sigma and diagonal row covariance. The intercept has row variance 100. Lag l of series j has row variance (0.2 / (l × s_j))², with s_j the sample standard deviation of its AR(1) residuals. The prior mean is 0.95 on the first own lag of each rate in levels and zero elsewhere. Sigma has an inverse-Wishart prior with 9 degrees of freedom and scale 2 diag(s²).
+## Code
 
-Each Gibbs sweep samples B given Sigma, then Sigma given B using the completed square. Each chain discards 500 sweeps and keeps 2,000. We use all retained draws without a stability filter for finite-horizon responses. The fourth column of the lower Cholesky factor is rescaled to a 0.25 percentage point funds-rate impact. Subsequent differences evolve with the sampled lag coefficients. Bands are pointwise. The sensitivity check moves GS10 immediately before FEDFUNDS, imposing zero contemporaneous yield response by construction.
+| File | Purpose |
+|---|---|
+| [code/run.R](https://github.com/xia071212/blog11repo/blob/main/code/run.R) | Transforms the data, runs the sampler, and saves the responses, diagnostics and robustness check |
+| [code/plot.R](https://github.com/xia071212/blog11repo/blob/main/code/plot.R) | Draws the impulse-response figure; called by `run.R` |
+
+## Results
+
+| File | Contents |
+|---|---|
+| [results/responses.csv](https://github.com/xia071212/blog11repo/blob/main/results/responses.csv) | Posterior median and 90% interval for each variable, months 0–36, in percentage points |
+| [results/responses.png](https://github.com/xia071212/blog11repo/blob/main/results/responses.png) | The article's impulse-response figure |
+| [results/diagnostics.csv](https://github.com/xia071212/blog11repo/blob/main/results/diagnostics.csv) | Split R-hat for coefficients, covariances and responses |
+| [results/checks.csv](https://github.com/xia071212/blog11repo/blob/main/results/checks.csv) | Nasdaq impact under both orderings; production level response at month 24 |
+| [results/model_data.csv](https://github.com/xia071212/blog11repo/blob/main/results/model_data.csv) | The 288 transformed observations used in the VAR |
+
+## Reproduction
+
+From the repository root, run `Rscript code/run.R`. It uses base R only (tested with R 4.6.1), runs offline and overwrites `results/`.
