@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Caveat:wght@500&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont/lxgwwenkailite-regular.css");
 /* Winter decorations for the original Quarto layout. */
 :root{--paper:#eff7ff;--ink:#112d55;--muted:#486482;--blue:#e2efff;--pink:#dcecff;--line:#c6ddf4;--link:#174c83}
 html{background:linear-gradient(90deg,#dfedff,#ebf5ff 19%,#eff7ff 44%,#eff7ff 56%,#ebf5ff 81%,#dfedff)}
@@ -67,3 +69,73 @@ footer.footer{background:transparent}
 #snow-scene .star span{clip-path:polygon(50% 0,65% 28%,100% 28%,78% 56%,92% 99%,50% 80%,6% 99%,21% 56%,0 28%,36% 28%)}
 #snow-scene .star:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse,#ffd96877,transparent 70%);z-index:-1}
 #snow-scene .star:focus-visible{outline:2px solid #275c95}
+
+/* ================================================================
+   Winter polish (Dec 2026): snowy night with warm lights.
+   Cool sky at the top, warm window-light at the bottom; colours
+   taken from the illustrations and the Penn navy/red.
+   ================================================================ */
+:root{--ink:#1f2f4e;--muted:#4f6079;--link:#24507f;--red:#a8323a;--gold:#e3b04b;--pine:#4f7356;--line:#cdd8e6;--sketch:rgba(110,85,60,.38)}
+html{background:#f6f2ea}
+body:before{background:linear-gradient(180deg,#dfe9f6 0%,#eaf0f7 28%,#f4f4f3 62%,#fbf5ea 100%)}
+
+/* Typography */
+h1,h2,h3,.navbar-brand,.quarto-post .listing-title{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+h1{font-weight:550}
+body.bio-page main h2,body.bio-page main h1.title{font-family:"Fraunces",Georgia,serif;color:var(--ink);font-weight:550;letter-spacing:-.01em}
+h2,body.bio-page main h2{border-bottom:1.5px dashed var(--sketch)}
+#quick-links>h3,.quarto-post .listing-date,.quarto-post .listing-author{font-family:"Caveat",cursive;font-weight:500;color:var(--pine);letter-spacing:.01em}
+#quick-links>h3{font-size:1.45rem}
+.quarto-post .listing-date{font-size:1.15rem}
+.quarto-post .listing-author{font-size:1.05rem;color:var(--muted)}
+main a[href*="Good-day-Everyday"]{font-family:"LXGW WenKai Lite","Fraunces",serif;font-size:1.06em}
+a{color:var(--link)}
+a:hover{color:var(--red)}
+
+/* Navbar: drop the blue blocks, add a hand-drawn gold underline and a string of lights */
+.navbar{background:rgba(232,239,248,.92)!important;border-bottom:1px solid #c3d2e6;overflow:visible}
+.navbar .navbar-brand,.navbar-nav .nav-link{color:var(--ink)!important}
+.navbar-nav .nav-link{border-radius:0;border-bottom:0!important;background:linear-gradient(var(--gold),var(--gold)) left calc(100% - 4px)/0 2px no-repeat!important;transition:background-size .35s ease,color .2s}
+.navbar-nav .nav-link:hover{background-size:calc(100% - 1.2rem) 2px!important;background-position:.6rem calc(100% - 4px)!important;color:var(--red)!important}
+.navbar-nav .nav-link.active{background-size:calc(100% - 1.2rem) 2px!important;background-position:.6rem calc(100% - 4px)!important;font-weight:500}
+.navbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 4px);height:34px;background:url(images/winter/lights.svg) 0 0/240px 34px repeat-x;pointer-events:none;z-index:2}
+
+/* Quick links */
+.quick-links a{color:var(--ink);border-radius:50%;transition:transform .25s ease,color .2s,background .2s}
+.quick-links a:hover{background:rgba(227,176,75,.18);color:var(--red);transform:translateY(-3px) rotate(-4deg)}
+
+/* Site-wide layered snow, behind the text (three depths, slow to fast) */
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:
+  radial-gradient(1.6px 1.6px at 22px 40px,#fff 60%,transparent 100%),radial-gradient(1.4px 1.4px at 120px 150px,#fff 60%,transparent 100%),radial-gradient(1.6px 1.6px at 170px 70px,#fff 60%,transparent 100%),
+  radial-gradient(2.4px 2.4px at 60px 110px,#fff 55%,rgba(160,184,216,.3) 80%,transparent 100%),radial-gradient(2.2px 2.2px at 230px 260px,#fff 55%,rgba(160,184,216,.3) 80%,transparent 100%),radial-gradient(2.4px 2.4px at 200px 30px,#fff 55%,rgba(160,184,216,.3) 80%,transparent 100%),
+  radial-gradient(3.4px 3.4px at 90px 60px,#fff 50%,rgba(150,176,212,.35) 78%,transparent 100%),radial-gradient(3px 3px at 330px 300px,#fff 50%,rgba(150,176,212,.35) 78%,transparent 100%);
+ background-size:200px 200px,200px 200px,200px 200px,300px 300px,300px 300px,300px 300px,420px 420px,420px 420px;
+ animation:snowfall 26s linear infinite;opacity:.95}
+@keyframes snowfall{to{background-position:40px 200px,40px 200px,40px 200px,-60px 600px,-60px 600px,-60px 600px,84px 1260px,84px 1260px}}
+
+/* Blog list: soft paper cards with a cap of snow */
+.quarto-listing-default .quarto-post{position:relative;border:1px solid rgba(195,210,230,.9)!important;border-left:1px solid rgba(195,210,230,.9)!important;border-radius:12px;background:rgba(255,255,255,.55);padding:1.4rem 1.4rem 1.2rem!important;margin-top:1.6rem;transition:transform .3s ease,box-shadow .3s ease}
+.quarto-listing-default .quarto-post:before{content:"";position:absolute;left:10px;right:10px;top:-6px;height:11px;background:radial-gradient(circle at 9px 11px,#fff 8px,transparent 8.6px) 0 0/18px 11px repeat-x;filter:drop-shadow(0 1px 0 rgba(120,150,190,.45));pointer-events:none}
+.quarto-listing-default .quarto-post:hover{transform:translateY(-4px);box-shadow:0 10px 24px -14px rgba(31,47,78,.45)}
+.quarto-category{background:rgba(79,115,86,.08)!important;border:1px solid rgba(79,115,86,.35)!important;color:var(--pine)!important;border-radius:20px!important}
+
+/* Home scene: one snowy ground joins the cottage and the puppy */
+#snow-scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(ellipse 40px 14px at 40px 26px,#fff 70%,transparent 72%) 0 0/80px 26px repeat-x,linear-gradient(transparent 60%,#fff 60%);filter:drop-shadow(0 -2px 3px rgba(120,150,195,.45));opacity:1}
+/* Firelight in the window and a puff of chimney smoke */
+#snow-scene .cabin:after{content:"";position:absolute;left:33%;top:58%;width:20%;height:28%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,206,110,.7),rgba(255,190,80,.22) 50%,transparent 72%);animation:fire 3.2s ease-in-out infinite;pointer-events:none}
+#snow-scene .cabin:before{content:"";position:absolute;left:27%;top:30%;width:5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(240,242,247,.9),rgba(215,221,231,.45) 55%,transparent 72%);animation:smoke 4.2s ease-out infinite;pointer-events:none}
+@keyframes fire{0%,100%{opacity:.35}18%{opacity:.75}30%{opacity:.5}52%{opacity:.85}70%{opacity:.45}86%{opacity:.7}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.85}100%{opacity:0;transform:translate(14px,-70px) scale(2)}}
+/* The puppy breathes */
+#snow-scene .pup{transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.012,1.022)}}
+
+/* Gentle fade-in for page content */
+main>*{animation:rise .7s ease-out backwards}
+main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(n+4){animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+@media(max-width:767px){.navbar:after{top:calc(100% - 3px);background-size:180px 26px;height:26px}}
+@media(prefers-reduced-motion:reduce){body:after,main>*,#snow-scene .pup,#snow-scene .cabin:before,#snow-scene .cabin:after{animation:none!important}.quarto-listing-default .quarto-post,.quick-links a{transition:none}}
+@media print{body:after,.navbar:after,#snow-scene:before{display:none}}
