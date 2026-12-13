@@ -111,14 +111,14 @@ a:hover{color:var(--berry);text-decoration-color:currentColor}
 /* ---------- Header: same paper, a pine garland with warm lights ---------- */
 #quarto-header,.headroom{background:transparent}
 .navbar{position:relative;background:rgba(242,238,231,.94)!important;border-bottom:0!important;box-shadow:none!important;padding-bottom:1.2rem!important;backdrop-filter:blur(3px)}
-.navbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 22px);height:84px;background:url(images/winter/garland.svg) 0 0/560px 84px repeat-x;pointer-events:none;z-index:1}
+.navbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 26px);height:110px;background:url(images/winter/garland-glow.svg) 0 0/880px 110px repeat-x,url(images/winter/garland.webp) 0 0/880px 110px repeat-x;pointer-events:none;z-index:1}
 .navbar>.container-fluid{position:relative;z-index:2}
 .navbar .navbar-brand,.navbar-nav .nav-link{color:var(--ink)!important}
 .navbar-nav .nav-link{border-radius:0;border-bottom:0!important;background:linear-gradient(var(--gold),var(--gold)) .6rem calc(100% - 3px)/0 1.5px no-repeat!important;transition:background-size .35s ease,color .2s}
 .navbar-nav .nav-link:hover{background-size:calc(100% - 1.2rem) 1.5px!important;color:var(--link)!important}
 .navbar-nav .nav-link.active{background-size:calc(100% - 1.2rem) 1.5px!important;font-weight:500}
 #quarto-search .aa-SubmitIcon,.navbar .aa-SubmitIcon{fill:var(--ink)!important}
-#quarto-content{padding-top:2.2rem}
+#quarto-content{padding-top:3rem}
 
 /* ---------- Home ---------- */
 #yuting-xia>h1{font-size:clamp(2.4rem,4.4vw,3.2rem);font-weight:600;line-height:1.1;margin:.35rem 0 .55rem}
@@ -134,7 +134,7 @@ a:hover{color:var(--berry);text-decoration-color:currentColor}
 /* a hand-drawn note card, dashed like the outlines in the illustrations */
 .sketch-card,#quick-links>p:last-child,body.bio-page main>header+p{position:relative;background:rgba(255,252,246,.6);border:1.5px dashed var(--sketch);border-radius:18px 10px 20px 12px/12px 20px 10px 18px}
 #quick-links>p:last-child{margin-top:1.5rem;padding:1rem 1.2rem 1rem 4.4rem;font-size:.97rem;line-height:1.6}
-#quick-links>p:last-child:before{content:"";position:absolute;left:.7rem;top:50%;width:50px;height:42px;transform:translateY(-50%) rotate(-6deg);background:url(images/winter/porcelain.svg) center/contain no-repeat;transition:transform .4s ease}
+#quick-links>p:last-child:before{content:"";position:absolute;left:.7rem;top:50%;width:46px;height:46px;transform:translateY(-50%) rotate(-5deg);background:url(images/winter/goodday.webp) center/contain no-repeat;transition:transform .4s ease}
 #quick-links>p:last-child:hover:before{transform:translateY(-55%) rotate(4deg)}
 main a[href*="Good-day-Everyday"]{font-family:"LXGW WenKai Lite","Fraunces",serif;font-size:1.08em;color:var(--link);text-decoration:none}
 main a[href*="Good-day-Everyday"]:hover{color:var(--berry)}
@@ -142,14 +142,14 @@ main a[href*="Good-day-Everyday"]:hover{color:var(--berry)}
 /* ---------- Section headings: a pencil-dashed wave underneath ---------- */
 main h2,body.bio-page main h2{position:relative;font-family:"Fraunces",Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--ink);letter-spacing:-.01em;padding:0 0 .7rem;margin-top:2.6rem;border-bottom:0!important;background:var(--wave-svg) left bottom/60px 8px repeat-x}
 /* About Me: each section gets its own little drawing from the site's illustrations */
-body.bio-page main section.level2>h2{padding-left:4.3rem;min-height:2.6rem;display:flex;align-items:center}
-body.bio-page main section.level2>h2:before{content:"";position:absolute;left:0;bottom:.55rem;width:3.6rem;height:2.6rem;background:center bottom/contain no-repeat;transform-origin:50% 100%;transition:transform .4s ease}
+body.bio-page main section.level2>h2{padding-left:3.9rem;min-height:3rem;display:flex;align-items:center}
+body.bio-page main section.level2>h2:before{content:"";position:absolute;left:0;bottom:.55rem;width:3.1rem;height:3.1rem;background:center bottom/contain no-repeat;transform-origin:50% 100%;transition:transform .4s ease}
 body.bio-page main section.level2:hover>h2:before{transform:rotate(-6deg) translateY(-2px)}
-body.bio-page #education>h2:before{background-image:url(images/winter/sleep.svg);clip-path:polygon(0 0,100% 0,100% 28%,95% 30%,95% 100%,0 100%)}
-body.bio-page #interests>h2:before{background-image:url(images/winter/star.svg);width:2.6rem;left:.5rem;animation:twinkle 3.4s ease-in-out infinite alternate}
-body.bio-page #professional-experience>h2:before{background-image:url(images/winter/porcelain.svg)}
-body.bio-page #research-selected-projects>h2:before{background-image:url(images/winter/mouse.svg)}
-@keyframes twinkle{from{transform:rotate(-8deg);filter:drop-shadow(0 0 0 rgba(255,200,90,0))}to{transform:rotate(8deg);filter:drop-shadow(0 0 6px rgba(255,200,90,.8))}}
+body.bio-page #education>h2:before{background-image:url(images/winter/edu.webp)}
+body.bio-page #interests>h2:before{background-image:url(images/winter/interests.webp);animation:glowjar 3s ease-in-out infinite alternate}
+body.bio-page #professional-experience>h2:before{background-image:url(images/winter/experience.webp)}
+body.bio-page #research-selected-projects>h2:before{background-image:url(images/winter/research.webp)}
+@keyframes glowjar{from{filter:drop-shadow(0 0 0 rgba(255,200,90,0))}to{filter:drop-shadow(0 0 7px rgba(255,196,80,.85))}}
 
 /* ---------- About Me ---------- */
 body.bio-page main h1.title{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.3rem,4vw,2.9rem);font-weight:600;color:var(--ink);letter-spacing:-.015em}
@@ -199,6 +199,6 @@ body.bio-page main hr+p a{font-family:"Caveat",cursive;font-size:1.4rem;color:va
 main>*{animation:rise .7s ease-out backwards}
 main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(n+4){animation-delay:.22s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-@media(max-width:767px){.navbar:after{background-size:420px 63px;height:63px;top:calc(100% - 16px)}#quick-links>p:last-child{padding-left:3.6rem}}
+@media(max-width:767px){.navbar:after{background-size:560px 70px,560px 70px;height:70px;top:calc(100% - 16px)}#quick-links>p:last-child{padding-left:3.6rem}}
 @media(prefers-reduced-motion:reduce){body:after,main>*,#snow-scene .pup,#snow-scene .cabin:before,#snow-scene .cabin:after{animation:none!important}.quarto-listing-default .quarto-post,.quick-links a,.navbar-nav .nav-link{transition:none}}
 @media print{body:after,.navbar:after,#snow-scene:before{display:none}}
