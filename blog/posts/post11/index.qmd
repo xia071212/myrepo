@@ -11,56 +11,50 @@ toc: true
 resources: [README.md, replication.zip]
 ---
 
-All [106 economists in a Reuters poll](https://dunyanews.tv/en/Business/740854-POLL-Fed/%27s-last-rate-hike-coming-at-July-meeting%2C-economists-say) expected the Fed to raise rates by 25 basis points on July 26, 2023. [It did](https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm). Yet the [10-year Treasury yield](https://fred.stlouisfed.org/series/DGS10) fell from 3.91% to 3.86% that day, then jumped to 4.01% the next. Did the hike push long rates down?
+All [106 economists in a Reuters poll](https://dunyanews.tv/en/Business/740854-POLL-Fed/%27s-last-rate-hike-coming-at-July-meeting%2C-economists-say) expected the Fed to raise rates by 25 basis points on July 26, 2023, and [it did](https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm). Yet the [10-year Treasury yield](https://fred.stlouisfed.org/series/DGS10) slipped from 3.91% to 3.86% that day, then jumped to 4.01% the next.
 
 ![](illustration.png){fig-alt="A reader follows the Fed’s rate decision from a park bench, with a golden retriever at her feet."}
 
-Investors may already have priced in the hike while still debating [what would come next](https://www.federalreserve.gov/monetarypolicy/fomcminutes20230726.htm). Neither day’s move tells us where yields would have been without the hike. So I focus on the unexpected part. **When the Fed tightens more than its usual response to the economy predicts, how much do long-term yields rise, and what follows over three years?**
+If everyone in the poll saw the hike coming, why did yields move? Investors can price in an expected hike before the meeting and still learn something new from [the Fed’s statement](https://www.federalreserve.gov/monetarypolicy/fomcminutes20230726.htm). To learn what policy itself does, we need to isolate a **policy shock** — the unexpected part of tightening that goes beyond the Fed’s usual response to economic news. When the Fed tightens more than that response predicts, how much do long-term yields rise, and what follows over three years?
 
 ## What would the Fed normally do?
 
-Defining a surprise requires a forecast of normal policy. I use six monthly U.S. series from [FRED](https://fred.stlouisfed.org/) for 1984–2007. Industrial production growth, CPI inflation and unemployment describe the economy the Fed reacts to. The effective federal funds rate tracks policy. The 10-year Treasury yield and Nasdaq Composite’s monthly price return capture market responses. A vector autoregression (VAR) forecasts each monthly value using six months of history across all six series.
+A surprise needs a benchmark. I use six monthly [FRED](https://fred.stlouisfed.org/) series for 1984–2007. Industrial production growth, CPI inflation and unemployment describe the economy. The effective federal funds rate tracks policy. The 10-year Treasury yield and Nasdaq monthly price return track markets. A vector autoregression (VAR) forecasts each series from the previous six months of all six.
 
-## Why isn’t the forecast error enough?
+## Why isn't the forecast error enough?
 
-Suppose the funds rate averages 4.25% when the VAR predicted 4.00%, and inflation also exceeds its forecast. Perhaps strong demand raised prices and the Fed responded. Perhaps the Fed tightened independently while a supply disruption lifted prices.
-
-Different mixtures of shocks can produce identical forecast-error variances and correlations. The **reduced-form VAR** estimates those patterns but cannot tell us how much of the 25-basis-point error came from policy itself.
-
-Even a surprise to the model may be predictable to traders who follow daily news, futures prices and Fed speeches.
+Suppose the funds rate averages 4.25% when the VAR predicted 4.00%, and inflation also beats its forecast. Perhaps strong demand raised prices and the Fed responded, or the Fed tightened on its own while supply problems lifted prices. Both stories can produce the same forecast errors. The reduced-form VAR alone cannot tell us how much of the 25-basis-point error came from policy. Traders may also have anticipated a move the VAR missed.
 
 ## How do I isolate a policy shock?
 
-My structural VAR (SVAR) imposes two timing assumptions through a **Cholesky ordering**.
+A structural VAR (SVAR) adds timing assumptions through a Cholesky ordering.
 
-1. **Production, inflation and unemployment come first.** The Fed can respond to this month’s economic news. These indicators respond to policy with a lag of at least one month.
-2. **The funds rate comes next, then yields and stock returns.** Markets can react immediately. I assume the Fed does not respond to independent financial shocks within the month.
+1. **Production, inflation and unemployment come first.** The Fed can respond to this month’s economic news, but these variables react to policy only from next month.
+2. **The funds rate comes next, then the yield and stock returns.** Markets can react immediately, but the model assumes the Fed ignores purely financial news within the month.
 
-If the three economic surprises explain 15 of the 25 basis points, the remaining **10 basis points** are the policy shock.
-
-The second assumption is debatable. The Fed cited financial turmoil when it [cut rates in October 1998](https://www.federalreserve.gov/boarddocs/press/general/1998/19981015/default.htm). Placing the yield before the funds rate barely changes the initial Nasdaq response (−0.28 versus −0.27 percentage points). This cannot test the initial yield response, which the new ordering fixes at zero.
+If this month’s unexpected movements in production, inflation and unemployment account for 15 of the 25 basis points, the remaining 10 are the policy shock. The second assumption is debatable. The Fed [provided liquidity immediately after the 1987 crash](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987). Letting the Fed respond to yield news leaves the Nasdaq response almost unchanged (−0.28 versus −0.27 percentage points). That ordering fixes the immediate yield response at zero, so it cannot test that response.
 
 ## How certain is that estimate?
 
-Should we subtract 15 basis points or five? We need to estimate that relationship. My Bayesian **prior** favors persistent rates and smaller effects at longer lags. The **likelihood** measures how well the parameters explain the data assuming normal forecast errors. Together they give the **posterior**, a distribution over plausible parameters.
+That 15-basis-point adjustment must be estimated. The Bayesian **prior** encodes beliefs that rates are persistent and distant lags matter less. The **likelihood** scores how well parameters fit the data. Together they give the **posterior**, a distribution of plausible parameters.
 
-Because the three-year response depends on many interacting coefficients, I approximate its distribution using thousands of posterior draws. Gibbs sampling, a **Markov chain Monte Carlo (MCMC)** method, builds a sample from the joint posterior by alternating two simpler draws — coefficients given the error covariance matrix, then the matrix given those coefficients.
+Why use **Markov chain Monte Carlo (MCMC)**? It lets me sample the 243 parameters in two manageable blocks. My Gibbs sampler draws coefficients given the error covariance matrix, then the matrix given those coefficients. This prior also permits direct sampling. With either method, I compute impulse responses draw by draw to see how parameter uncertainty affects the results.
 
-I ran four chains from different starting points, discarding 500 initial draws per chain and keeping 2,000 each. Split R-hat compares variation between chain halves with variation within them. The maximum across 461 quantities was 1.001, suggesting close agreement.
+Four chains each discarded 500 warm-up draws and kept 2,000. Split R-hat compares variation between chain halves with variation within them. The largest of 461 values was 1.001, suggesting close agreement across chains. This check leaves the timing assumptions untested.
 
 ## What changes after a policy shock?
 
-For each draw, I compare two paths with identical histories and subsequent shocks. Only one receives a policy shock that raises the funds rate by 25 basis points initially. The difference is the **impulse response**.
+The **impulse response** is the difference between paths with and without a shock that raises the funds rate 25 basis points on impact.
 
 ![Lines show posterior medians. Shading covers the middle 90% of draws at each horizon. The three economic indicators start at zero by assumption.](responses.png)
 
-The funds rate response peaks near 32 basis points after three months, then fades. **The 10-year yield rises 7.6 basis points in the shock month** (90% credible interval from 4.7 to 10.4). Long yields reflect a decade of expected short rates plus a term premium, so temporary tightening can move them less. The response dips to 3.8 basis points after five months, when the interval includes zero, then reaches 8.1 after a year. The Nasdaq return response is uncertain at −0.27 percentage points (−1.11 to +0.57).
+The funds rate response climbs to about 32 basis points within four months, then eases slowly. **The 10-year yield rises 7.6 basis points in the shock month** (90% credible interval from 4.7 to 10.4). Long yields reflect expected short rates over a decade plus a term premium, so temporary tightening can move them less. The Nasdaq response is imprecise at −0.27 percentage points (−1.11 to +0.57).
 
-Monthly inflation rises 0.027 percentage points the next month. Unemployment falls 0.041 percentage points after six months. Industrial production is 0.08% below baseline after two years (−0.36% to +0.21%). Tighter policy should cool demand. The unexpected inflation and unemployment responses suggest the Fed may have seen strength the VAR missed. That news could also influence yields.
+Monthly inflation rises 0.027 percentage points the next month, about 0.3 points annualized, and unemployment is 0.041 percentage points lower after six months. Industrial production ends two years only 0.08% below baseline (−0.36% to +0.21%). Tighter policy should cool demand, so the shock may partly capture the Fed reacting to strength the VAR missed, news the yield response may carry too.
 
 ## Takeaway
 
-The July 2023 hike was expected, so the day's drop in yields says little about what policy itself does; answering that requires isolating a surprise. A six-variable VAR forecasts normal policy, but its forecast errors blend demand, supply and policy shocks, so on their own they cannot reveal the policy part. Timing assumptions supply the missing information: the economy reacts to policy only with a lag, while markets react at once. Bayesian estimation combines a prior about persistence with a normal likelihood to form a posterior over the parameters, and Gibbs sampling, an MCMC method, draws from that posterior so that every draw yields its own impulse response. Put together, these steps show that a 25-basis-point surprise raised the 10-year yield by about 7.6 basis points, with credible intervals that capture parameter uncertainty but not doubts about the timing assumptions themselves.
+Because the July 2023 hike was expected, its day-of move says little about policy; what matters is what a surprise does. Answering it takes four linked steps. Identification turns VAR forecast errors into a policy shock by assuming the economy responds to policy with a lag and markets at once. Bayesian estimation combines a prior with the likelihood into a posterior. MCMC turns that posterior into thousands of draws, and impulse-response analysis converts each draw into a path of the shock's effects. The result: a 25-basis-point surprise raised the 10-year yield by about 7.6 basis points, with intervals reflecting parameter uncertainty, not doubts about the timing assumptions.
 
 ::: {.source-note}
 **Sources and replication.** [FRED](https://fred.stlouisfed.org/) · [GitHub repository](https://github.com/xia071212/blog11repo) · [Data sources and replication instructions](README.md) · [Download the code, data and results](replication.zip)
