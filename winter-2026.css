@@ -111,14 +111,14 @@ a:hover{color:var(--berry);text-decoration-color:currentColor}
 /* ---------- Header: same paper, a pine garland with warm lights ---------- */
 #quarto-header,.headroom{background:transparent}
 .navbar{position:relative;background:rgba(242,238,231,.94)!important;border-bottom:0!important;box-shadow:none!important;padding-bottom:1.2rem!important;backdrop-filter:blur(3px)}
-.navbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 26px);height:110px;background:url(images/winter/garland-glow.svg) 0 0/880px 110px repeat-x,url(images/winter/garland.webp) 0 0/880px 110px repeat-x;pointer-events:none;z-index:1}
+.navbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 22px);height:84px;background:url(images/winter/garland.svg) 0 0/560px 84px repeat-x;pointer-events:none;z-index:1}
 .navbar>.container-fluid{position:relative;z-index:2}
 .navbar .navbar-brand,.navbar-nav .nav-link{color:var(--ink)!important}
 .navbar-nav .nav-link{border-radius:0;border-bottom:0!important;background:linear-gradient(var(--gold),var(--gold)) .6rem calc(100% - 3px)/0 1.5px no-repeat!important;transition:background-size .35s ease,color .2s}
 .navbar-nav .nav-link:hover{background-size:calc(100% - 1.2rem) 1.5px!important;color:var(--link)!important}
 .navbar-nav .nav-link.active{background-size:calc(100% - 1.2rem) 1.5px!important;font-weight:500}
 #quarto-search .aa-SubmitIcon,.navbar .aa-SubmitIcon{fill:var(--ink)!important}
-#quarto-content{padding-top:3rem}
+#quarto-content{padding-top:2.2rem}
 
 /* ---------- Home ---------- */
 #yuting-xia>h1{font-size:clamp(2.4rem,4.4vw,3.2rem);font-weight:600;line-height:1.1;margin:.35rem 0 .55rem}
@@ -199,6 +199,6 @@ body.bio-page main hr+p a{font-family:"Caveat",cursive;font-size:1.4rem;color:va
 main>*{animation:rise .7s ease-out backwards}
 main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(n+4){animation-delay:.22s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-@media(max-width:767px){.navbar:after{background-size:560px 70px,560px 70px;height:70px;top:calc(100% - 16px)}#quick-links>p:last-child{padding-left:3.6rem}}
+@media(max-width:767px){.navbar:after{background-size:420px 63px;height:63px;top:calc(100% - 16px)}#quick-links>p:last-child{padding-left:3.6rem}}
 @media(prefers-reduced-motion:reduce){body:after,main>*,#snow-scene .pup,#snow-scene .cabin:before,#snow-scene .cabin:after{animation:none!important}.quarto-listing-default .quarto-post,.quick-links a,.navbar-nav .nav-link{transition:none}}
 @media print{body:after,.navbar:after,#snow-scene:before{display:none}}
