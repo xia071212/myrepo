@@ -8,9 +8,8 @@
 
 <meta name="author" content="Yuting Xia">
 <meta name="dcterms.date" content="2026-12-12">
-<meta name="description" content="A quarter-point policy shock leaves a clear mark on Treasury yields. The story for jobs and prices is harder to read.">
 
-<title>What Moves When the Fed Surprises Us? – Yuting Xia</title>
+<title>If Everyone Expects the Fed to Hike, What Is the Shock? – Yuting Xia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -137,9 +136,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-counts-as-a-surprise" id="toc-what-counts-as-a-surprise" class="nav-link active" data-scroll-target="#what-counts-as-a-surprise">What counts as a surprise?</a></li>
-  <li><a href="#how-uncertain-is-the-response" id="toc-how-uncertain-is-the-response" class="nav-link" data-scroll-target="#how-uncertain-is-the-response">How uncertain is the response?</a></li>
-  <li><a href="#where-does-the-quarter-point-go" id="toc-where-does-the-quarter-point-go" class="nav-link" data-scroll-target="#where-does-the-quarter-point-go">Where does the quarter point go?</a></li>
+  <li><a href="#what-does-the-model-predict" id="toc-what-does-the-model-predict" class="nav-link active" data-scroll-target="#what-does-the-model-predict">What does the model predict?</a></li>
+  <li><a href="#how-much-of-a-forecast-error-is-a-policy-shock" id="toc-how-much-of-a-forecast-error-is-a-policy-shock" class="nav-link" data-scroll-target="#how-much-of-a-forecast-error-is-a-policy-shock">How much of a forecast error is a policy shock?</a></li>
+  <li><a href="#how-do-i-measure-uncertainty" id="toc-how-do-i-measure-uncertainty" class="nav-link" data-scroll-target="#how-do-i-measure-uncertainty">How do I measure uncertainty?</a></li>
+  <li><a href="#what-happens-after-a-25-basis-point-shock" id="toc-what-happens-after-a-25-basis-point-shock" class="nav-link" data-scroll-target="#what-happens-after-a-25-basis-point-shock">What happens after a 25-basis-point shock?</a></li>
+  <li><a href="#would-traders-have-been-surprised" id="toc-would-traders-have-been-surprised" class="nav-link" data-scroll-target="#would-traders-have-been-surprised">Would traders have been surprised?</a></li>
   <li><a href="#takeaway" id="toc-takeaway" class="nav-link" data-scroll-target="#takeaway">Takeaway</a></li>
   </ul>
 </nav>
@@ -149,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">What Moves When the Fed Surprises Us?</h1>
+<h1 class="title">If Everyone Expects the Fed to Hike, What Is the Shock?</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Monetary Policy</div>
     <div class="quarto-category">Bayesian SVAR</div>
@@ -157,11 +158,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    A quarter-point policy shock leaves a clear mark on Treasury yields. The story for jobs and prices is harder to read.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -188,42 +184,50 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Suppose the Fed raises rates by a quarter point. If inflation rises the next month, did the hike make inflation worse? Perhaps the Fed saw prices accelerating and acted before the rest of us could see it in the data. That ambiguity led me to ask a narrower question. <strong>When the federal funds rate comes in 25 basis points above what a model can explain, how much of that surprise reaches long-term borrowing rates, stock returns and the wider economy?</strong></p>
+<p>The Fed raises rates by 25 basis points, exactly as everyone expected. <strong>Why might Treasury yields still jump?</strong> Suppose the Fed’s statement convinces investors that the first rate cut will come in December instead of June. Six extra months of higher expected short-term rates can lift longer-term yields today.</p>
 <p><img src="illustration.png" class="img-fluid" alt="A reader follows the Fed’s rate decision from a park bench, with a golden retriever at her feet."></p>
-<section id="what-counts-as-a-surprise" class="level2">
-<h2 class="anchored" data-anchor-id="what-counts-as-a-surprise">What counts as a surprise?</h2>
-<p>I used monthly U.S. data from <a href="https://fred.stlouisfed.org/">FRED</a> for 1984–2007, ending before the financial crisis pushed the policy rate close to zero. A vector autoregression (VAR) predicts each variable using the previous six months of all six series. Six lags give the model half a year of history while leaving 282 months for estimation.</p>
-<p>Imagine the model predicts a funds rate of 4.00% and the monthly average comes in at 4.25%. That gap is a forecast error. If inflation also exceeds its forecast, the two errors might reflect the same news. Their correlation alone cannot tell us how much of the rate move was a policy decision independent of that news.</p>
-<p>I used a <strong>Cholesky decomposition</strong> to separate the errors in three steps.</p>
+<p><a href="https://www.federalreserve.gov/econres/feds/do-actions-speak-louder-than-words-the-response-of-asset-prices-to-monetary-policy-actions-and-statements.htm">Research on Fed announcements</a> distinguishes news about today’s decision from news about future rates. I ask a related question. <strong>When the Fed tightens more than its usual response to economic conditions would suggest, what happens to markets, production, prices and jobs over the next three years?</strong></p>
+<section id="what-does-the-model-predict" class="level2">
+<h2 class="anchored" data-anchor-id="what-does-the-model-predict">What does the model predict?</h2>
+<p>I used six monthly U.S. series from <a href="https://fred.stlouisfed.org/">FRED</a> for 1984–2007. Industrial production growth, CPI inflation and unemployment describe the economy. The effective federal funds rate tracks overnight borrowing costs. The 10-year Treasury yield and Nasdaq Composite price return capture financial market movements.</p>
+<p>A vector autoregression (VAR) predicts each variable from the previous six months of all six series. It forecasts the <strong>monthly average effective funds rate</strong>. Investors above were predicting a single meeting’s target rate decision.</p>
+</section>
+<section id="how-much-of-a-forecast-error-is-a-policy-shock" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-of-a-forecast-error-is-a-policy-shock">How much of a forecast error is a policy shock?</h2>
+<p>Suppose the VAR predicts 4.00% and the actual rate averages 4.25%. The error is 0.25 percentage points, or 25 basis points. If inflation also exceeds its forecast, part of the gap may reflect the Fed’s usual response to inflationary pressure.</p>
+<p>A reduced-form VAR reveals correlations among forecast errors but cannot identify their economic causes. I used a structural VAR (SVAR) with a <strong>Cholesky decomposition</strong> to separate the shocks using two timing assumptions.</p>
 <ol type="1">
-<li>Industrial production growth, CPI inflation and unemployment can influence policy within the month. I assume they take at least a month to respond to policy.</li>
-<li>I remove the part of the effective federal funds rate error associated with those three surprises. The remainder is my policy shock.</li>
-<li>The 10-year Treasury yield and Nasdaq Composite return can respond immediately. I assume the Fed does not react within the month to independent news in those markets.</li>
+<li>The Fed can respond to economic news within the month. Production, inflation and unemployment take at least a month to respond to a policy shock.</li>
+<li>Bond yields and stock returns can respond to policy within the month. The Fed does not respond to independent shocks in those markets until later.</li>
 </ol>
-<p>These timing assumptions matter. Policymakers can see financial news before monthly economic data arrive. The shock measures a surprise relative to this model. It can still contain information the Fed had, and it need not surprise traders on announcement day.</p>
+<p>I subtract the part of the rate error associated with that month’s production, inflation and unemployment errors. If those explain 15 basis points, the model identifies a <strong>10-basis-point policy shock</strong>. Even this residual can include news the Fed saw but the model missed.</p>
 </section>
-<section id="how-uncertain-is-the-response" class="level2">
-<h2 class="anchored" data-anchor-id="how-uncertain-is-the-response">How uncertain is the response?</h2>
-<p>With 37 coefficients per equation, a model can pick up noise. My Bayesian <strong>prior</strong> favors smaller effects at longer lags and allows rates to persist. The <strong>likelihood</strong> rewards parameter values that make the observed data more probable under normally distributed forecast errors. Combining the two gives the <strong>posterior</strong>, a distribution over plausible model parameters.</p>
-<p>A three-year response depends on many coefficients interacting. To carry that uncertainty through every month, I used Gibbs sampling, a Markov chain Monte Carlo (MCMC) method. It alternates between drawing coefficients and drawing the covariance matrix of forecast errors, each conditional on the latest draw of the other.</p>
-<p>Four chains started at different covariance values. After dropping 500 draws per chain, I kept 8,000 in total. The largest split R-hat across 461 varying quantities was 1.001. The chains agreed closely, though that check says nothing about whether my timing assumptions hold.</p>
+<section id="how-do-i-measure-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="how-do-i-measure-uncertainty">How do I measure uncertainty?</h2>
+<p>With 37 coefficients per equation, the VAR can easily fit noise. My Bayesian <strong>prior</strong> favors smaller effects at longer lags and allows interest rates to persist. The <strong>likelihood</strong> measures how well the parameters fit the data under normally distributed forecast errors. Together they give the <strong>posterior</strong> distribution of the parameters.</p>
+<p>Many parameter combinations fit the data yet imply different three-year paths. To explore them, I used Gibbs sampling, a Markov chain Monte Carlo (MCMC) method. It alternates between drawing coefficients and drawing the covariance matrix of forecast errors, each conditional on the other.</p>
+<p><strong>Did the chains agree?</strong> Four chains started from different covariance matrices. Discarding 500 draws per chain left 8,000 draws. The largest split R-hat across 461 quantities was 1.001. That suggests close agreement across chains, though the timing assumptions remain untested.</p>
 </section>
-<section id="where-does-the-quarter-point-go" class="level2">
-<h2 class="anchored" data-anchor-id="where-does-the-quarter-point-go">Where does the quarter point go?</h2>
-<p>For each draw, I compared two paths with identical histories and subsequent shocks. Only one gets an extra 25 basis points on impact. The policy rate then evolves freely. Each line shows the median difference, with the middle 90% of draws shaded at each month.</p>
+<section id="what-happens-after-a-25-basis-point-shock" class="level2">
+<h2 class="anchored" data-anchor-id="what-happens-after-a-25-basis-point-shock">What happens after a 25-basis-point shock?</h2>
+<p>For each draw, I compared two paths with identical histories and subsequent shocks. Only one receives a policy shock scaled to raise the funds rate by 25 basis points in month zero. The difference is the <strong>impulse response</strong>. Each line shows the posterior median, with a 90% credible interval at each horizon.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="responses.png" class="img-fluid figure-img"></p>
-<figcaption>Monthly responses to a policy tightening. The 10-year yield rises immediately. The unemployment response dips below zero before returning toward it.</figcaption>
+<figcaption>Responses relative to the path without the shock. The three economic indicators start at zero by assumption.</figcaption>
 </figure>
 </div>
-<p><strong>About 7.6 basis points reach the 10-year yield immediately</strong> (90% credible interval from 4.7 to 10.4). A long bond reflects years of expected short rates plus a term premium, so a temporary increase in the overnight rate can have a much smaller effect at ten years.</p>
-<p>The Nasdaq price return falls by an estimated 0.27 percentage points that month, but the interval runs from −1.11 to +0.57. Allowing policy to respond to same-month Treasury news barely changes that estimate. Under that alternative ordering, the immediate yield response itself is fixed at zero.</p>
-<p>The economy delivers the puzzle. Unemployment is <strong>0.04 percentage points lower</strong> after six months, and monthly inflation initially rises. One possibility is that the Fed anticipated stronger demand than my model captured. Even after adding up two years of production growth responses, the estimated output gap relative to the baseline is only −0.08%, with an interval from −0.36% to +0.21%.</p>
+<p><strong>Interest rates.</strong> After the initial shock, the model lets the funds rate evolve freely. Its median response reaches 32 basis points after six months and eases to 10 after three years. The 10-year yield rises by 7.6 basis points in month zero (90% interval from 4.7 to 10.4). The smaller move makes sense because long yields reflect years of expected short rates plus a term premium.</p>
+<p><strong>Stocks.</strong> The estimated change in that month’s Nasdaq return is −0.27 percentage points, but its interval spans −1.11 to +0.57, leaving the direction uncertain.</p>
+<p><strong>The wider economy.</strong> Monthly inflation rises by 0.027 percentage points the next month, and unemployment falls by 0.041 percentage points after six months. Both are surprising if tighter credit slows spending and hiring. One possibility is that the Fed anticipated stronger demand than the model captured. After two years, industrial production is an estimated 0.08% below baseline, with an interval from −0.36% to +0.21%.</p>
+</section>
+<section id="would-traders-have-been-surprised" class="level2">
+<h2 class="anchored" data-anchor-id="would-traders-have-been-surprised">Would traders have been surprised?</h2>
+<p>The <a href="https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/">San Francisco Fed</a> measures market surprises using changes in futures rates over 30 minutes around announcements. A monthly policy shock could be fully anticipated by traders who had more up-to-date information. That makes a direct numerical comparison misleading.</p>
 </section>
 <section id="takeaway" class="level2">
 <h2 class="anchored" data-anchor-id="takeaway">Takeaway</h2>
-<p>The clearest evidence concerns borrowing rates under the assumed timing. The unexpected fall in unemployment shows why isolating a forecast error is only the beginning of a causal argument.</p>
+<p><strong>A surprise depends on who made the forecast.</strong> Markets can react to news about future rates even when everyone predicted today’s decision. In my model, a 25-basis-point tightening beyond the usual policy response raises the 10-year yield by an estimated 7.6 basis points that month. The stock market response remains uncertain.</p>
 <div class="source-note">
 <p><strong>Sources and replication.</strong> <a href="https://fred.stlouisfed.org/">FRED</a> · <a href="https://github.com/xia071212/blog11repo">GitHub repository</a> · <a href="README.md">Data sources and replication instructions</a> · <a href="replication.zip">Download the code, data and results</a></p>
 </div>
