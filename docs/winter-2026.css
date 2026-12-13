@@ -71,71 +71,151 @@ footer.footer{background:transparent}
 #snow-scene .star:focus-visible{outline:2px solid #275c95}
 
 /* ================================================================
-   Winter polish (Dec 2026): snowy night with warm lights.
-   Cool sky at the top, warm window-light at the bottom; colours
-   taken from the illustrations and the Penn navy/red.
+   Christmas night (Dec 2026)
+   Night-sky header with gold string lights; cream watercolour paper
+   below; porcelain blue, brass gold, holly red and pine green from
+   the hand-drawn illustrations. Avatar and Penn logo are untouched.
    ================================================================ */
-:root{--ink:#1f2f4e;--muted:#4f6079;--link:#24507f;--red:#a8323a;--gold:#e3b04b;--pine:#4f7356;--line:#cdd8e6;--sketch:rgba(110,85,60,.38)}
-html{background:#f6f2ea}
-body:before{background:linear-gradient(180deg,#dfe9f6 0%,#eaf0f7 28%,#f4f4f3 62%,#fbf5ea 100%)}
+:root{
+ --night:#18234a;--night2:#22305f;--ink:#1c2547;--text:#2f2e37;--muted:#6d6a70;
+ --porcelain:#2f55a4;--gold:#c9a24a;--gold-l:#f1d48a;--holly:#b23a3a;--pine:#3e6b47;
+ --paper:#f7f1e6;--card:#fffcf5;--line:#e4d9c6;--link:#2f55a4;
+ --holly-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M2 13c3-7 9-8 12-3-4 0-6 3-6 7-2-3-4-4-6-4z' fill='%233e6b47'/%3E%3Cpath d='M26 13c-3-7-9-8-12-3 4 0 6 3 6 7 2-3 4-4 6-4z' fill='%23557f5c'/%3E%3Ccircle cx='11.2' cy='9.5' r='3' fill='%23b23a3a'/%3E%3Ccircle cx='16.8' cy='9.5' r='3' fill='%23c9473f'/%3E%3Ccircle cx='14' cy='5.6' r='2.7' fill='%23a83232'/%3E%3C/svg%3E");
+ --wreath-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='19' r='12' fill='none' stroke='%233e6b47' stroke-width='6'/%3E%3Ccircle cx='20' cy='19' r='12' fill='none' stroke='%23628a62' stroke-width='3' stroke-dasharray='2 3'/%3E%3Ccircle cx='10' cy='13' r='1.8' fill='%23b23a3a'/%3E%3Ccircle cx='29' cy='12' r='1.8' fill='%23b23a3a'/%3E%3Ccircle cx='31' cy='23' r='1.8' fill='%23c9473f'/%3E%3Ccircle cx='9' cy='24' r='1.8' fill='%23c9473f'/%3E%3Cpath d='M20 30l-6-4 1 7zM20 30l6-4-1 7z' fill='%23b23a3a'/%3E%3Ccircle cx='20' cy='30' r='2' fill='%23a02c2c'/%3E%3C/svg%3E");
+}
 
-/* Typography */
-h1,h2,h3,.navbar-brand,.quarto-post .listing-title{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
-h1{font-weight:550}
-body.bio-page main h2,body.bio-page main h1.title{font-family:"Fraunces",Georgia,serif;color:var(--ink);font-weight:550;letter-spacing:-.01em}
-h2,body.bio-page main h2{border-bottom:1.5px dashed var(--sketch)}
-#quick-links>h3,.quarto-post .listing-date,.quarto-post .listing-author{font-family:"Caveat",cursive;font-weight:500;color:var(--pine);letter-spacing:.01em}
-#quick-links>h3{font-size:1.45rem}
-.quarto-post .listing-date{font-size:1.15rem}
-.quarto-post .listing-author{font-size:1.05rem;color:var(--muted)}
-main a[href*="Good-day-Everyday"]{font-family:"LXGW WenKai Lite","Fraunces",serif;font-size:1.06em}
-a{color:var(--link)}
-a:hover{color:var(--red)}
+/* ---------- Paper ---------- */
+html{background:var(--paper)}
+body{color:var(--text)}
+body:before{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse 70% 45% at 50% 105%,rgba(244,206,140,.35),transparent 70%),
+  linear-gradient(180deg,#f2ede6 0%,#f7f1e6 35%,#f8efe0 100%)}
 
-/* Navbar: drop the blue blocks, add a hand-drawn gold underline and a string of lights */
-.navbar{background:rgba(232,239,248,.92)!important;border-bottom:1px solid #c3d2e6;overflow:visible}
-.navbar .navbar-brand,.navbar-nav .nav-link{color:var(--ink)!important}
-.navbar-nav .nav-link{border-radius:0;border-bottom:0!important;background:linear-gradient(var(--gold),var(--gold)) left calc(100% - 4px)/0 2px no-repeat!important;transition:background-size .35s ease,color .2s}
-.navbar-nav .nav-link:hover{background-size:calc(100% - 1.2rem) 2px!important;background-position:.6rem calc(100% - 4px)!important;color:var(--red)!important}
-.navbar-nav .nav-link.active{background-size:calc(100% - 1.2rem) 2px!important;background-position:.6rem calc(100% - 4px)!important;font-weight:500}
-.navbar:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 4px);height:34px;background:url(images/winter/lights.svg) 0 0/240px 34px repeat-x;pointer-events:none;z-index:2}
-
-/* Quick links */
-.quick-links a{color:var(--ink);border-radius:50%;transition:transform .25s ease,color .2s,background .2s}
-.quick-links a:hover{background:rgba(227,176,75,.18);color:var(--red);transform:translateY(-3px) rotate(-4deg)}
-
-/* Site-wide layered snow, behind the text (three depths, slow to fast) */
+/* Snow: little white flakes with an ink rim, like the bakery drawing */
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background-image:
-  radial-gradient(1.6px 1.6px at 22px 40px,#fff 60%,transparent 100%),radial-gradient(1.4px 1.4px at 120px 150px,#fff 60%,transparent 100%),radial-gradient(1.6px 1.6px at 170px 70px,#fff 60%,transparent 100%),
-  radial-gradient(2.4px 2.4px at 60px 110px,#fff 55%,rgba(160,184,216,.3) 80%,transparent 100%),radial-gradient(2.2px 2.2px at 230px 260px,#fff 55%,rgba(160,184,216,.3) 80%,transparent 100%),radial-gradient(2.4px 2.4px at 200px 30px,#fff 55%,rgba(160,184,216,.3) 80%,transparent 100%),
-  radial-gradient(3.4px 3.4px at 90px 60px,#fff 50%,rgba(150,176,212,.35) 78%,transparent 100%),radial-gradient(3px 3px at 330px 300px,#fff 50%,rgba(150,176,212,.35) 78%,transparent 100%);
- background-size:200px 200px,200px 200px,200px 200px,300px 300px,300px 300px,300px 300px,420px 420px,420px 420px;
- animation:snowfall 26s linear infinite;opacity:.95}
-@keyframes snowfall{to{background-position:40px 200px,40px 200px,40px 200px,-60px 600px,-60px 600px,-60px 600px,84px 1260px,84px 1260px}}
+  radial-gradient(circle at 30px 40px,#fff 1.4px,rgba(60,70,100,.28) 1.9px,transparent 2.4px),
+  radial-gradient(circle at 140px 150px,#fff 1.2px,rgba(60,70,100,.25) 1.7px,transparent 2.2px),
+  radial-gradient(circle at 70px 120px,#fff 2.2px,rgba(60,70,100,.3) 2.8px,transparent 3.3px),
+  radial-gradient(circle at 240px 40px,#fff 2px,rgba(60,70,100,.28) 2.6px,transparent 3.1px),
+  radial-gradient(circle at 110px 70px,#fff 3px,rgba(60,70,100,.3) 3.6px,transparent 4.1px);
+ background-size:200px 200px,200px 200px,300px 300px,300px 300px,440px 440px;
+ animation:snowfall 30s linear infinite;opacity:.9}
+@keyframes snowfall{to{background-position:40px 200px,40px 200px,-60px 600px,-60px 600px,88px 1320px}}
 
-/* Blog list: soft paper cards with a cap of snow */
-.quarto-listing-default .quarto-post{position:relative;border:1px solid rgba(195,210,230,.9)!important;border-left:1px solid rgba(195,210,230,.9)!important;border-radius:12px;background:rgba(255,255,255,.55);padding:1.4rem 1.4rem 1.2rem!important;margin-top:1.6rem;transition:transform .3s ease,box-shadow .3s ease}
-.quarto-listing-default .quarto-post:before{content:"";position:absolute;left:10px;right:10px;top:-6px;height:11px;background:radial-gradient(circle at 9px 11px,#fff 8px,transparent 8.6px) 0 0/18px 11px repeat-x;filter:drop-shadow(0 1px 0 rgba(120,150,190,.45));pointer-events:none}
-.quarto-listing-default .quarto-post:hover{transform:translateY(-4px);box-shadow:0 10px 24px -14px rgba(31,47,78,.45)}
-.quarto-category{background:rgba(79,115,86,.08)!important;border:1px solid rgba(79,115,86,.35)!important;color:var(--pine)!important;border-radius:20px!important}
+/* ---------- Type ---------- */
+h1,h2,h3,.navbar-brand,.quarto-post .listing-title{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-weight:560;letter-spacing:-.012em;color:var(--ink)}
+a{color:var(--link);text-decoration-color:rgba(47,85,164,.35);text-underline-offset:4px}
+a:hover{color:var(--holly);text-decoration-color:currentColor}
+h2{border-bottom:0}
 
-/* Home scene: one snowy ground joins the cottage and the puppy */
-#snow-scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(ellipse 40px 14px at 40px 26px,#fff 70%,transparent 72%) 0 0/80px 26px repeat-x,linear-gradient(transparent 60%,#fff 60%);filter:drop-shadow(0 -2px 3px rgba(120,150,195,.45));opacity:1}
-/* Firelight in the window and a puff of chimney smoke */
-#snow-scene .cabin:after{content:"";position:absolute;left:33%;top:58%;width:20%;height:28%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,206,110,.7),rgba(255,190,80,.22) 50%,transparent 72%);animation:fire 3.2s ease-in-out infinite;pointer-events:none}
-#snow-scene .cabin:before{content:"";position:absolute;left:27%;top:30%;width:5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(240,242,247,.9),rgba(215,221,231,.45) 55%,transparent 72%);animation:smoke 4.2s ease-out infinite;pointer-events:none}
-@keyframes fire{0%,100%{opacity:.35}18%{opacity:.75}30%{opacity:.5}52%{opacity:.85}70%{opacity:.45}86%{opacity:.7}}
+/* ---------- Night-sky header with gold lights ---------- */
+#quarto-header,.headroom{background:transparent}
+.navbar{position:relative;background:
+  radial-gradient(circle at 12% 30%,rgba(255,240,200,.9) .8px,transparent 1.4px) 0 0/170px 90px,
+  radial-gradient(circle at 63% 72%,rgba(255,255,255,.75) .7px,transparent 1.3px) 0 0/230px 110px,
+  radial-gradient(circle at 85% 20%,rgba(241,212,138,.9) 1px,transparent 1.6px) 0 0/310px 100px,
+  radial-gradient(ellipse 60% 140% at 80% -20%,rgba(70,96,170,.45),transparent 70%),
+  linear-gradient(180deg,var(--night) 0%,var(--night2) 100%)!important;
+ border-bottom:0!important;padding-top:1rem!important;padding-bottom:2.3rem!important;box-shadow:0 6px 18px -10px rgba(24,35,74,.6)}
+.navbar:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 40% 40%,#fff6d6 1.1px,rgba(255,220,140,.5) 2px,transparent 3.5px) 0 0/260px 80px,
+  radial-gradient(circle at 75% 25%,#fff 1px,rgba(255,255,255,.4) 1.8px,transparent 3px) 60px 10px/340px 90px;
+ animation:stars 3.6s ease-in-out infinite alternate}
+@keyframes stars{from{opacity:.2}to{opacity:1}}
+.navbar:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:36px;background:url(images/winter/lights.svg) 0 0/260px 36px repeat-x;pointer-events:none;z-index:1}
+.navbar>.container-fluid{position:relative;z-index:2}
+.navbar .navbar-brand,.navbar-nav .nav-link{color:#f6eedd!important}
+.navbar-brand{font-weight:500}
+.navbar-brand-logo:before{content:"";position:absolute;left:-8px;top:-6px;width:70px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.35),transparent 68%);pointer-events:none}
+.navbar-nav .nav-link{border-radius:0;border-bottom:0!important;background:linear-gradient(var(--gold-l),var(--gold-l)) .6rem calc(100% - 3px)/0 1.5px no-repeat!important;transition:background-size .35s ease,color .2s;opacity:.88}
+.navbar-nav .nav-link:hover{background-size:calc(100% - 1.2rem) 1.5px!important;color:var(--gold-l)!important;opacity:1}
+.navbar-nav .nav-link.active{background-size:calc(100% - 1.2rem) 1.5px!important;color:#fff!important;opacity:1;font-weight:500}
+#quarto-search .aa-SubmitIcon,.navbar .aa-SubmitIcon{fill:#f6eedd!important}
+.navbar #quarto-search .aa-DetachedSearchButton,.navbar .aa-DetachedSearchButtonIcon{color:#f6eedd!important}
+.navbar-toggler{border-color:rgba(246,238,221,.5)}
+.navbar-toggler-icon,.navbar-toggler-icon:before,.navbar-toggler-icon:after{background-color:#f6eedd}
+.navbar-toggler-icon{background:linear-gradient(#f6eedd,#f6eedd) center/75% 2px no-repeat}
+
+/* ---------- Home ---------- */
+#yuting-xia>h1{font-size:clamp(2.4rem,4.4vw,3.2rem);font-weight:600;line-height:1.1;margin:.35rem 0 .55rem}
+#yuting-xia>h1+p{font-size:.8rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--holly);margin-bottom:1.1rem}
+#yuting-xia>h1+p+p{font-size:1.12rem;line-height:1.75;color:var(--text);max-width:34em}
+.columns>.column:nth-child(2)>p:first-child{margin-bottom:1.3rem}
+#quick-links{margin-top:1.6rem}
+#quick-links>h3{font-family:"Caveat",cursive;font-weight:500;font-size:1.5rem;color:var(--pine);margin:0 0 .4rem}
+.quick-links{gap:.8rem}
+.quick-links p{display:flex;gap:.75rem;margin:0}
+.quick-links a{width:46px;height:46px;border-radius:50%;background:var(--porcelain);color:#fffaf0!important;box-shadow:inset 0 0 0 2px #fffaf0,0 0 0 1.5px var(--porcelain);transition:transform .25s ease,background .25s}
+.quick-links a i{font-size:1.2rem!important}
+.quick-links a:hover{background:var(--holly);box-shadow:inset 0 0 0 2px #fffaf0,0 0 0 1.5px var(--holly);transform:translateY(-3px) rotate(-6deg)}
+#quick-links>p:last-child{position:relative;margin-top:1.6rem;padding:1rem 1.2rem 1rem 4.1rem;background:var(--card);border:1.5px solid var(--porcelain);border-radius:14px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(47,85,164,.35);font-size:.97rem;line-height:1.6}
+#quick-links>p:last-child:before{content:"";position:absolute;left:1rem;top:50%;width:40px;height:40px;transform:translateY(-50%);background:var(--wreath-svg) center/contain no-repeat}
+main a[href*="Good-day-Everyday"]{font-family:"LXGW WenKai Lite","Fraunces",serif;font-size:1.08em;color:var(--holly);text-decoration:none}
+main a[href*="Good-day-Everyday"]:hover{text-decoration:underline}
+
+/* ---------- Section headings with a sprig of holly ---------- */
+main h2,body.bio-page main h2{position:relative;font-family:"Fraunces",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--ink);letter-spacing:-.01em;padding:0 0 .55rem 2.3rem;margin-top:2.6rem;border-bottom:0!important;background:linear-gradient(90deg,var(--gold) 0,var(--gold) 2.2rem,rgba(201,162,74,.35) 2.2rem,transparent 85%) left bottom/100% 1.5px no-repeat}
+main h2:before{content:"";position:absolute;left:0;top:.22em;width:28px;height:20px;background:var(--holly-svg) center/contain no-repeat}
+
+/* ---------- About Me ---------- */
+body.bio-page main h1.title{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.3rem,4vw,2.9rem);font-weight:600;color:var(--ink);letter-spacing:-.015em}
+body.bio-page main h1.title:after{content:"a little about me";display:block;font-family:"Caveat",cursive;font-weight:500;font-size:1.35rem;color:var(--holly);letter-spacing:0;margin-top:.1rem}
+body.bio-page main>header+p{position:relative;font-size:1.1rem;line-height:1.75;color:var(--ink);background:var(--card);border:1.5px solid var(--porcelain);border-radius:16px;padding:1.3rem 1.5rem;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(47,85,164,.3);margin:1.2rem 0 1rem}
+body.bio-page main p{color:var(--text)}
+/* timeline: one continuous line drawn on every entry block */
+body.bio-page main section.level2>:not(h2):not(ul):not(hr):not(hr+p){margin:0!important;padding-left:2rem!important;border:0!important;background:linear-gradient(var(--line),var(--line)) .55rem 0/2px 100% no-repeat}
+body.bio-page main section.level2>.bio-degree,body.bio-page main section.level2>.bio-meta{padding-bottom:.25rem!important}
+body.bio-page main section.level2>.bio-degree p,body.bio-page main section.level2>.bio-meta p{margin:0!important}
+body.bio-page main section.level2>p{padding-bottom:.35rem!important}
+body.bio-page .bio-entry-header{position:relative;padding-top:1.5rem!important;row-gap:.1rem}
+body.bio-page main section.level2>h2+.bio-entry-header{padding-top:.5rem!important;background-position:.55rem calc(.5rem + .5em)!important}
+body.bio-page .bio-entry-header:before{content:"";position:absolute;left:calc(.55rem - 5px);top:calc(1.5rem + .5em);width:12px;height:12px;border-radius:50%;background:var(--holly);box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(178,58,58,.35)}
+body.bio-page main section.level2>h2+.bio-entry-header:before{top:calc(.5rem + .5em)}
+body.bio-page main h3.bio-entry-title{font-family:"Fraunces",Georgia,serif;font-size:1.12rem;font-weight:600;color:var(--ink);letter-spacing:-.005em;line-height:1.4}
+body.bio-page .bio-date{display:inline-block;font-style:normal;font-size:.76rem;font-weight:500;letter-spacing:.03em;color:#6b5636;background:#f1e5cc;border:1px solid #e3cf9f;border-radius:20px;padding:.12rem .7rem;white-space:nowrap}
+body.bio-page .bio-degree p{color:var(--porcelain);font-weight:500;font-size:.98rem}
+body.bio-page .bio-meta p{font-style:normal;color:var(--porcelain);font-size:.92rem;font-weight:500;margin-bottom:.35rem}
+body.bio-page main section.level2>p{font-size:.96rem;line-height:1.68;margin-bottom:.2rem}
+body.bio-page a[href$=".pdf"]{display:inline-block;margin:.3rem 0 .4rem;padding:.25rem .9rem;border:1.5px solid var(--porcelain);border-radius:20px;font-size:.85rem;text-decoration:none}
+body.bio-page a[href$=".pdf"]:hover{background:var(--porcelain);color:#fffaf0}
+/* interests as a small card */
+body.bio-page main #interests ul{list-style:none;margin:0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
+body.bio-page main #interests li{position:relative;padding-left:1.6rem;margin:.35rem 0;color:var(--text)}
+body.bio-page main #interests li:before{content:"✦";position:absolute;left:.2rem;color:var(--gold);font-size:.95rem}
+body.bio-page main hr{border:0;height:1px;background:var(--line);margin:2.4rem 0 1rem}
+body.bio-page main hr+p{text-align:center;margin:0!important;padding:0!important;border:0!important}
+body.bio-page main hr+p a{font-family:"Caveat",cursive;font-size:1.4rem;color:var(--holly)}
+
+/* ---------- Blog list: porcelain-rimmed paper cards with a cap of snow ---------- */
+.quarto-listing-default .quarto-post{position:relative;border:1.5px solid var(--porcelain)!important;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(47,85,164,.28);padding:1.5rem 1.5rem 1.3rem!important;margin-top:1.8rem;transition:transform .3s ease,box-shadow .3s ease}
+.quarto-listing-default .quarto-post:before{content:"";position:absolute;left:14px;right:14px;top:-7px;height:12px;background:radial-gradient(circle at 9px 12px,#fff 8px,transparent 8.6px) 0 0/18px 12px repeat-x;filter:drop-shadow(0 -1px 0 rgba(40,50,80,.35));pointer-events:none}
+.quarto-listing-default .quarto-post:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(47,85,164,.28),0 14px 26px -16px rgba(24,35,74,.55)}
+.quarto-post .listing-date{font-family:"Caveat",cursive;font-size:1.2rem;color:var(--holly)}
+.quarto-post .listing-author{font-family:"Caveat",cursive;font-size:1.05rem;color:var(--muted)}
+.quarto-post .listing-title{font-size:1.35rem;font-weight:600}
+.quarto-post .listing-description{color:var(--text)}
+.quarto-category{background:rgba(62,107,71,.08)!important;border:1px solid rgba(62,107,71,.35)!important;color:var(--pine)!important;border-radius:20px!important}
+.quarto-post .thumbnail img{border-radius:10px;border:1px solid var(--line)}
+main>header h1.title{font-weight:600}
+
+/* ---------- Home scene ---------- */
+#snow-scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(ellipse 40px 14px at 40px 26px,#fff 70%,transparent 72%) 0 0/80px 26px repeat-x,linear-gradient(transparent 60%,#fff 60%);filter:drop-shadow(0 -1px 1px rgba(40,50,80,.3))}
+#snow-scene .cabin:after{content:"";position:absolute;left:31%;top:56%;width:24%;height:32%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,200,100,.75),rgba(255,180,70,.25) 50%,transparent 72%);animation:fire 3.2s ease-in-out infinite;pointer-events:none}
+#snow-scene .cabin:before{content:"";position:absolute;left:27%;top:30%;width:5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(250,250,252,.95),rgba(205,210,222,.45) 55%,transparent 72%);animation:smoke 4.2s ease-out infinite;pointer-events:none}
+@keyframes fire{0%,100%{opacity:.4}18%{opacity:.8}30%{opacity:.55}52%{opacity:.9}70%{opacity:.5}86%{opacity:.75}}
 @keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.85}100%{opacity:0;transform:translate(14px,-70px) scale(2)}}
-/* The puppy breathes */
 #snow-scene .pup{transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.012,1.022)}}
 
-/* Gentle fade-in for page content */
+/* ---------- Footer ---------- */
+.nav-footer{border-top:1px solid var(--line);color:var(--muted)}
+
+/* ---------- Motion ---------- */
 main>*{animation:rise .7s ease-out backwards}
 main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(n+4){animation-delay:.22s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-
-@media(max-width:767px){.navbar:after{top:calc(100% - 3px);background-size:180px 26px;height:26px}}
-@media(prefers-reduced-motion:reduce){body:after,main>*,#snow-scene .pup,#snow-scene .cabin:before,#snow-scene .cabin:after{animation:none!important}.quarto-listing-default .quarto-post,.quick-links a{transition:none}}
-@media print{body:after,.navbar:after,#snow-scene:before{display:none}}
+@media(max-width:767px){.navbar{padding-bottom:2rem!important}.navbar:after{background-size:200px 28px;height:28px}#quick-links>p:last-child{padding-left:3.6rem}}
+@media(prefers-reduced-motion:reduce){body:after,main>*,.navbar:before,#snow-scene .pup,#snow-scene .cabin:before,#snow-scene .cabin:after{animation:none!important}.quarto-listing-default .quarto-post,.quick-links a,.navbar-nav .nav-link{transition:none}}
+@media print{body:after,.navbar:before,.navbar:after,#snow-scene:before{display:none}.navbar{background:none!important}}
